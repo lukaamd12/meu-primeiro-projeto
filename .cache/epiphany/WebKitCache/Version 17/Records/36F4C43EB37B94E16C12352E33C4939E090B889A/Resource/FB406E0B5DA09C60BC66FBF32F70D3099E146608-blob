@@ -1,0 +1,26 @@
+"use strict";this.default_AccountsSpeedbumpChangePasswordUi=this.default_AccountsSpeedbumpChangePasswordUi||{};(function(_){var window=this;
+try{
+_.m("uKyK2e");
+_.$W=function(){_.Yo.call(this);this.aa=_.PW()};_.M(_.$W,_.iv);_.$W.Ga=_.iv.Ga;_.h=_.$W.prototype;_.h.addRecoveryContactToDependentKeychain=function(a,b,c){return this.aa.addRecoveryContactToDependentKeychain(a,b,c)};_.h.setLockScreenConsent=function(a,b,c){return this.aa.setLockScreenConsent(a,b,c)};_.h.addEncryptionRecoveryMethod=function(a,b,c,d,e){return this.aa.addEncryptionRecoveryMethod(a,b,c,d,e)};_.h.setDeviceSharedKeys=function(a,b){return this.aa.setDeviceSharedKeys(a,b)};
+_.h.createRetrievalPacket=function(a,b,c,d){return this.aa.createRetrievalPacket(a,b,c,d)};_.h.getDomainsNeedingRetrieval=function(a,b,c){return this.aa.getDomainsNeedingRetrieval(a,b,c)};_.h.addConnectedAccountMember=function(a,b,c,d,e){return this.aa.addConnectedAccountMember(a,b,c,d,e)};_.nu(_.uUa,_.$W);
+_.n();
+_.m("iAskyc");
+_.s8=function(a){_.Yo.call(this);this.window=a.service.window.get();this.Sb=a.service.Sb};_.M(_.s8,_.iv);_.s8.Ga=function(){return{service:{window:_.su,Sb:_.$B}}};_.h=_.s8.prototype;_.h.addRecoveryContactToDependentKeychain=function(){};_.h.ur=function(){};_.h.addEncryptionRecoveryMethod=function(){};_.h.setClaimantKey=function(){};_.h.createRetrievalPacket=function(){};_.h.getDomainsNeedingRetrieval=function(){};_.h.addConnectedAccountMember=function(){};
+_.t8=function(a){return(a==null?void 0:a.aq)||function(){}};_.u8=function(a){return(a==null?void 0:a.KA)||function(){}};_.v8=function(a){return(a==null?void 0:a.Tq)||function(){}};_.qxd=function(a){return new Map(Array.from(a,function(b){var c=_.u(b);b=c.next().value;c=c.next().value;return[b,c.map(function(d){return{epoch:d.epoch,key:new Uint8Array(d.key)}})]}))};_.w8=function(a){setTimeout(function(){throw a;},0)};_.s8.prototype.closeView=function(a){_.u8(a)()};
+_.s8.prototype.notifyDomainReset=function(a,b,c,d){_.u8(d)()};_.s8.prototype.uZ=function(){return!0};_.x8=function(a,b,c,d){c=c===void 0?"":c;a.Sb.da(305,_.PB(new _.NB,b),d,void 0,void 0,_.p8(new _.QB,_.o8(new _.n8,c)))};_.nu(_.qp,_.s8);
+_.n();
+_.m("ziXSP");
+var V8=function(a){_.s8.call(this,a.Db)};_.M(V8,_.s8);V8.Ga=_.s8.Ga;V8.prototype.ur=function(a,b,c){var d;if((d=this.window.chrome)==null?0:d.setClientEncryptionKeys)_.t8(c)(),this.window.chrome.setClientEncryptionKeys(_.v8(c),a,b);else{var e;((e=this.window.chrome)==null?0:e.setSyncEncryptionKeys)?(_.t8(c)(),d=Jyd(b),b=b.get(_.L8()),this.window.chrome.setSyncEncryptionKeys(_.v8(c),a,d,b[b.length-1].epoch)):_.u8(c)()}};
+V8.prototype.addEncryptionRecoveryMethod=function(a,b,c,d,e){if(!(b.length>0)||b.includes(_.L8())){var f;(f=this.window.chrome)!=null&&f.addTrustedSyncEncryptionRecoveryMethod?(_.t8(e)(),this.window.chrome.addTrustedSyncEncryptionRecoveryMethod(_.v8(e),a,_.M8(c),d)):_.u8(e)()}};
+V8.prototype.addRecoveryContactToDependentKeychain=function(a,b,c,d){var e;(e=this.window.chrome)!=null&&e.addRecoveryContactToDependentKeychain?(_.t8(c)(),this.window.chrome.addRecoveryContactToDependentKeychain(_.v8(c),a,b,d)):_.u8(c)()};V8.prototype.uZ=function(){var a;return!((a=this.window.chrome)==null||!a.setClientEncryptionKeys)};var Jyd=function(a){return a.get(_.L8()).map(function(b){return b.key})};_.nu(_.rUa,V8);
+_.n();
+_.m("tHIJ4c");
+var Lyd;_.NW.prototype.qb=_.fa(200,function(){return!1});_.NW.prototype.Bb=_.fa(199,function(){return _.Ng(!1)});_.NW.prototype.Gg=_.fa(198,function(){return!1});Lyd=function(a){return(a==null?void 0:a.Oca)||function(){}};_.Y8=function(a){_.s8.call(this,a.Db);this.Mr=a.service.Mr;this.Dk=a.service.Dk};_.M(_.Y8,_.s8);_.Y8.Ga=function(){return{service:{Mr:_.$W,Dk:_.fX}}};_.h=_.Y8.prototype;
+_.h.addRecoveryContactToDependentKeychain=function(a,b,c,d){(c==null?0:c.Tq)&&_.w8(Error("Wl"));this.Mr.aa.qb()?(_.t8(c)(),this.Mr.addRecoveryContactToDependentKeychain(a,b,d),_.x8(this,8,d)):_.u8(c)()};_.h.ur=function(a,b,c,d){var e=this;this.Mr.aa.Bb().then(function(f){f?(_.t8(c)(),e.Mr.setDeviceSharedKeys(a,JSON.stringify(Object.fromEntries(_.qxd(b)))).then(function(g){_.x8(e,2,d,g);_.v8(c)(g)},function(){_.x8(e,2,d,"failed");Lyd(c)()}),_.x8(e,1,d)):_.u8(c)()})};
+_.h.addEncryptionRecoveryMethod=function(a,b,c,d,e,f){var g=this;(e==null?0:e.Tq)&&_.w8(Error("Wl"));this.Mr.aa.Gg()?(_.t8(e)(),this.Mr.addEncryptionRecoveryMethod(a,b,_.$b(c),d,f).then(function(k){_.x8(g,2,f,k)},function(){_.x8(g,2,f,"failed")}).finally(function(){_.x8(g,3,f)})):_.u8(e)()};_.h.createRetrievalPacket=function(a,b,c,d,e){var f=this;this.Mr.aa.Ta().then(function(g){g?(_.t8(d)(),f.Mr.createRetrievalPacket(a,b,c,e).then(function(k){_.v8(d)(k)}),_.x8(f,10,e)):_.u8(d)()})};
+_.h.getDomainsNeedingRetrieval=function(a,b,c,d){var e=this;this.Mr.aa.wb().then(function(f){f?(_.t8(c)(),e.Mr.getDomainsNeedingRetrieval(a,b,d).then(function(g){g instanceof Array?_.v8(c)(g):Lyd(c)()},function(){Lyd(c)()})):_.u8(c)()})};_.h.addConnectedAccountMember=function(a,b,c,d,e,f){var g=this;this.Mr.aa.Yb().then(function(k){k?(_.t8(e)(),g.Mr.addConnectedAccountMember(a,b,c,d,f).then(function(l){_.v8(e)(l)},function(){Lyd(e)()})):_.u8(e)()})};
+_.h.closeView=function(a){this.Dk.isSupported()?(_.t8(a)(),this.Dk.close()):_.u8(a)()};_.nu(_.vUa,_.Y8);
+_.n();
+}catch(e){_._DumpException(e)}
+}).call(this,this.default_AccountsSpeedbumpChangePasswordUi);
+// Google Inc.

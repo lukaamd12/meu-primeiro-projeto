@@ -1,0 +1,1 @@
+curl -fsSL https://open-jarvis.github.io/OpenJarvis/install.sh | bash

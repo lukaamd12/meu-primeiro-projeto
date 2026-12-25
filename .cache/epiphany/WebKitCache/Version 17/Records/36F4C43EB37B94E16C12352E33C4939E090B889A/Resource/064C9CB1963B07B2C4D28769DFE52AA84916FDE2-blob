@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="dd-page-size" content="10712" />
+    <title>Device check
+        | Github.com
+    </title>
+
+        <script defer src="https://ct.captcha-delivery.com/52fe28b63a5c2b67.js"></script>
+
+</head>
+
+<body class="dd-response-page--device-check" data-dd-response-page="device-check" >
+
+
+    <script>
+        var ddm = {
+    seed:  '0aee4a67-f081-2922-04eb-59c37bc120e7' ,
+    cid:  'DLbxLVqSJyf8DUvYuRydUr5HybLazTNuyzpPOtkp9DEWjQMrw6mGNuzpSMBVMO6B4QdvE_tpLmETmrvLyj_D0pkNHdflYHrAsid0VZ63dB6I5XOBoovRBnU8T8LgVKzD' ,
+    hash:  '2CF892E038EE5D8217D27787467ED2' ,
+    e:  'd71f1885fb5b06c369813ed224b4af5d57eb18a9337ae572a3d8fcacf43c5f17af070564032ae867178b4e1a901b47a2' ,
+    env:  '177cd67618c4fe57e2f166ea20efe33cab51d9e97f8d345969099602adc7952cff29739d85895b66be515ef78e498fb35637ac12f27fbdf692e67367257cead249af88d87948949180072b4b74b55d84' ,
+    userEnv:  'c5e9bc8f3c14419b70d8dd59ec97778a965db58c84a9f6187c94cf640f7e3730d733d63a6e3a13718f44f61ac7c621f5' ,
+    b: 2238588,
+    s: 62052,
+    durationMs: 0,
+    displayEnabled: false,
+    dm:  'cd' ,
+    i18n: {
+        l_device_check_restart_verification_hidden :  'Reinicie a verificação do seu dispositivo' 
+    },
+    xddb: '1',
+    sdkMsgFormat:  '' 
+};
+
+var htmlDecode = function(input) {
+    var res = new DOMParser().parseFromString(input, 'text/html');
+    return res ? res.documentElement.textContent : input;
+};
+ddm.referer = htmlDecode( 'https://github.com/signup?source=form-home-signup&amp;user_email=lukaamd1%40gmail.com' );
+ddm.url = htmlDecode( 'https://github.com/signup?source=form-home-signup&amp;user_email=lukaamd1%40gmail.com' );
+ddm.captchaUrl = htmlDecode('https://geo.captcha-delivery.com/captcha/?initialCid=AHrlqAAAAAMAWTe1nNIwdIgAitvRSw==&amp;cid=DLbxLVqSJyf8DUvYuRydUr5HybLazTNuyzpPOtkp9DEWjQMrw6mGNuzpSMBVMO6B4QdvE_tpLmETmrvLyj_D0pkNHdflYHrAsid0VZ63dB6I5XOBoovRBnU8T8LgVKzD&amp;referer=https%3A%2F%2Fgithub.com%2Fsignup%3Fsource%3Dform-home-signup%26user_email%3Dlukaamd1%2540gmail.com&amp;hash=2CF892E038EE5D8217D27787467ED2&amp;t=fe&amp;s=62052&amp;e=45cd6b125a0cd55d880c4a4dc454630572a94ec09fdeb81760d018abdac6fbb646cacf9583de37be31e6c6f5b3e237b0&amp;b=2238588');
+
+var successElt = document.getElementById("device-check__ok");
+var errorElt = document.getElementById("device-check__ko");
+var spinnerElt = document.getElementById("device-check__loading");
+
+var onSuccess = function(display) {
+    if (display) {
+        // hide loading and show success icon
+        spinnerElt.classList.add("device-check__hidden");
+        successElt.classList.remove("device-check__hidden");
+    }
+};
+var onError = function(display) {
+    if (display) {
+        // hide loading and show error icon
+        spinnerElt.classList.add("device-check__hidden");
+        errorElt.classList.remove("device-check__hidden");
+    }
+};
+
+window.interstitialCallback = function (payload, cb) {
+    var body = 'cid=' + encodeURIComponent(ddm.cid)
+        + '&hash=' + encodeURIComponent(ddm.hash)
+        + '&referer=' + encodeURIComponent(ddm.referer)
+        + '&url=' + encodeURIComponent(ddm.url)
+        + '&s=' + ddm.s
+        + '&e=' + encodeURIComponent(ddm.e)
+        + '&env=' + encodeURIComponent(ddm.env)
+        + '&userEnv=' + encodeURIComponent(ddm.userEnv)
+        + '&seed=' + encodeURIComponent(ddm.seed)
+        + '&b=' + ddm.b
+        + '&dm=' + encodeURIComponent(ddm.dm)
+        + '&ddMessageFormat=' + encodeURIComponent(ddm.sdkMsgFormat);
+
+    if (typeof payload === 'string') {
+        body += '&payload=' + encodeURIComponent(payload);
+    } else if (typeof payload === 'object') {
+        body += '&payload=' + encodeURIComponent(payload["plv2"])
+            + (typeof payload["plv3"] === 'undefined' ? '' : ('&plv3=' + encodeURIComponent(payload["plv3"])));
+    }
+
+    var el = document.querySelector('meta[name="dd-page-size"]');
+    body += '&ps=' + (el ? encodeURIComponent(el.getAttribute('content')) : '0');
+
+    var onload = function () {
+        // process response
+        if (this.status >= 200 && this.status < 400 && this.responseText !== undefined) {
+            var json = JSON.parse(this.responseText);
+            if (json.view == 'redirect') {
+                onSuccess(ddm.displayEnabled);
+                if (window.parent && window.parent.postMessage) {
+                    window.parent.postMessage(JSON.stringify({'url': json.url, 'cookie': json.cookie, 'eventType': 'passed', 'responseType': 'devicecheck'}), '*');
+                } else {
+                    window.top.location = json.url;
+                }
+
+                // to prevent race condition with postMessage that should setup a cookie
+                // adds some sleep for refresh logic
+                setTimeout(function () {
+                    if (window.android
+                        && window.android.onCaptchaSuccess) {
+                        window.android.onCaptchaSuccess(json.cookie);
+                        return;
+                    }
+                    if (window.webkit
+                        && window.webkit.messageHandlers
+                        && window.webkit.messageHandlers.onCaptchaSuccess
+                        && window.webkit.messageHandlers.onCaptchaSuccess.postMessage) {
+                        window.webkit.messageHandlers.onCaptchaSuccess.postMessage(json.cookie);
+                        return;
+                    }
+                    if (ddm.sdkMsgFormat === 'json') {
+                        var message = JSON.stringify({'name': 'onChallengeSolved', 'body': {'cookie': json.cookie}});
+                        if (window.FlutterWebView && window.FlutterWebView.postMessage) {
+                            window.FlutterWebView.postMessage(message);
+                        } else if (window.ReactNativeWebView && ReactNativeWebView.postMessage) {
+                            window.ReactNativeWebView.postMessage(message);
+                        } else if (window.webkit
+                                   && window.webkit.messageHandlers
+                                   && window.webkit.messageHandlers.ReactNativeWebView
+                                   && window.webkit.messageHandlers.ReactNativeWebView.postMessage) {
+                            window.webkit.messageHandlers.ReactNativeWebView.postMessage(message)
+                        }
+                    } else if (window.ReactNativeWebView && window.ReactNativeWebView.postMessage) {
+                        window.ReactNativeWebView.postMessage(json.cookie);
+                    } else if (window.webkit
+                               && window.webkit.messageHandlers
+                               && window.webkit.messageHandlers.ReactNativeWebView
+                               && window.webkit.messageHandlers.ReactNativeWebView.postMessage) {
+                        window.webkit.messageHandlers.ReactNativeWebView.postMessage(json.cookie)
+                    }
+                }, 500);
+            } else if (json.view == 'captcha') {
+                onError(ddm.displayEnabled);
+                redirectToCaptcha(json.url, json.xddb, ddm.sdkMsgFormat);
+            } else if (json.view == 'async') {
+                var msg = {'eventType': 'passed', 'responseType': 'devicecheck', 'cookie': json.cookie};
+                if (window.parent && window.parent.postMessage) {
+                    window.parent.postMessage(JSON.stringify(msg), '*');
+                }
+            }
+        } else {
+            onError(ddm.displayEnabled);
+        }
+    };
+
+    var request = new XMLHttpRequest();
+    request.open('POST', '/interstitial/', true);
+    request.setRequestHeader("Content-Type", "application/x-www-form-urlencoded; charset=UTF-8");
+
+    if (cb) {
+        cb(request, body, onload);
+    } else {
+        request.onload = onload;
+        request.send(body);
+    }
+};
+
+// called when a timeout occurs, or when the interstitial response is a captcha
+var redirectToCaptcha = function(url, xddb, sdkMsgFormat) {
+    if (window.android
+        && window.android.onAdditionalChallengeRedirection) {
+        window.android.onAdditionalChallengeRedirection(xddb);
+    }
+    if (window.webkit
+        && window.webkit.messageHandlers
+        && window.webkit.messageHandlers.onAdditionalChallengeRedirection
+        && window.webkit.messageHandlers.onAdditionalChallengeRedirection.postMessage) {
+        window.webkit.messageHandlers.onAdditionalChallengeRedirection.postMessage(xddb);
+    }
+    if (sdkMsgFormat === 'json') {
+        var message = JSON.stringify({'name': 'onAdditionalChallengeRedirection', 'body': {'xddb': xddb}});
+        if (window.FlutterWebView && window.FlutterWebView.postMessage) {
+            window.FlutterWebView.postMessage(message);
+        } else if (window.ReactNativeWebView && ReactNativeWebView.postMessage) {
+            window.ReactNativeWebView.postMessage(message);
+        } else if (window.webkit
+                   && window.webkit.messageHandlers
+                   && window.webkit.messageHandlers.ReactNativeWebView
+                   && window.webkit.messageHandlers.ReactNativeWebView.postMessage) {
+            window.webkit.messageHandlers.ReactNativeWebView.postMessage(message)
+        }
+        // append the sdk message format expected for the captcha workflow
+        url += '&ddMessageFormat=json';
+    }
+    window.location.replace(url);
+};
+
+var interstitial;
+var ddRunChallenge = function() {
+    interstitial = interstitialChallenge();
+    interstitial.sendPayload();
+};
+
+document.addEventListener("DOMContentLoaded", function() {
+    ddRunChallenge();
+    if (window.parent && window.parent.postMessage){
+        window.parent.postMessage(JSON.stringify({'eventType':'load', 'responseType': 'devicecheck', 'responseUrl': window.location.href}), '*');
+    }
+});
+
+// when timeout is reached during interstitial, a custom event is sent, containing the reason
+// we must redirect to a captcha page
+document.addEventListener("onDeviceCheckTimeout", function(evt) {
+    // Async Device Check: a timeout must do nothing (no captcha fallback), the iframe just stays idle
+    if (ddm.dm === 'adc') {
+        if (window.parent && window.parent.postMessage) {
+            window.parent.postMessage(JSON.stringify({'eventType': 'passed', 'responseType': 'devicecheck'}), '*');
+        }
+        return;
+    }
+    redirectToCaptcha(ddm.captchaUrl + "&dm=dc_to_" + evt.detail.reason, ddm.xddb, ddm.sdkMsgFormat);
+});
+
+    </script>
+</body>
+
+</html>

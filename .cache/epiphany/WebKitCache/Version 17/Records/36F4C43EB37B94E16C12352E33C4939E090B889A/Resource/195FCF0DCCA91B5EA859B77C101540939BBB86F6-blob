@@ -1,0 +1,32 @@
+const cnn_sdk_params = {"enable":"badge","home_url":"https:\/\/admin.cnnbrasil.com.br"}
+
+var cnn_sdk=function(d){"use strict";function u(i="",e="-"){return typeof i!="string"||i.length<=0?"":i.normalize("NFD").replace(/[\u0300-\u036F]/g,"").toLowerCase().trim().replace(/[^a-z0-9 ]/g,"").replace(/\s+/g,e)}async function g(i){return fetch(i).then(e=>e.json()).then(e=>e).catch(e=>{console.error("Erro ao carregar o conteúdo:",e)})}const m={"Ao vivo":{list_item:"cnn-partners-header__menu-item--live",link:"cnn-partners-header__menu-link--live"},Newsletters:{list_item:"cnn-partners-header__menu-item--newsletter",link:"cnn-partners-header__menu-link--newsletter"}};class p{async init(e){const t=encodeURIComponent(window.location.pathname.replace(/[^a-zA-Z0-9/_-]/g,"")),r=`${e.home_url}/wp-json/partners/v1/topbar?page_path=${t}`,n=await g(r),s=document.querySelector("body"),c=atob(n.layout);s&&(s.insertAdjacentHTML("afterbegin",c),this.renderTopbarMenuItems(n))}renderTopbarMenuItems(e){const t=e.menu_items,r=e.partner_name,n=document.querySelector(".cnn-partners-header__menu");n&&t&&(n.textContent="",t.forEach(s=>{const c=m[s.title]||{list_item:"",link:""};let o=`${s.url}`;o+=`?utm_source=${u(r)}`,o+="&utm_medium=tarja_header",o+=`&utm_campaign=${u(s.title)}`;const a=`
+                <li class="cnn-partners-header__menu-item ${c.list_item}">
+                  <a href="${o}" class="cnn-partners-header__menu-link ${c.link}">
+                    ${s.title}
+                  </a>
+                </li>
+              `;n.insertAdjacentHTML("beforeend",a)}))}}class _{async init(e){const t=document.querySelector("#cnn-widget-latest-news-wrapper");if(t){const r=t.dataset.widgetCategory,n=t.dataset.widgetTags,s=t.dataset.widgetTitle??"Destaques CNN Brasil",c=t.dataset.widgetColor;let o=`${e.home_url}/wp-json/partners/v1/latest-news?per_page=5`;r!=null&&r.length&&(o+=`&category=${r}`),n!=null&&n.length&&(o+=`&tags=${n}`);const a=await g(o),l=atob(a.layout);t.insertAdjacentHTML("beforeend",l),this.renderWidget(a,s,c)}}renderWidget(e,t,r){var c;const n=e.posts,s=document.querySelector(".cnn-widget-latest-news__list");if(n&&s){s.textContent="";const o=(c=s.parentElement)==null?void 0:c.querySelector(".cnn-widget-latest-news__title");if(o&&(o.textContent=t,r&&this.isValidHexColor(r))){const a=document.querySelector(".cnn-widget-latest-news");a&&a.style.setProperty("--accent-color",r)}n.forEach(a=>{let l=a.featured_media.image.url.length>1?a.featured_media.image.url.split("?w",1):a.featured_media.image.fallback;l+="?w=425&quality=60";const h=`
+          <li class="cnn-widget-latest-news__list-item">
+            <a class="cnn-widget-latest-news__item-link" href="${a.permalink}">
+              <figure class="cnn-widget-latest-news__figure">
+                <img
+                  src="${l}"
+                  alt="${a.featured_media.image.alt}"
+                  loading="lazy"
+                  class="cnn-widget-latest-news__figure-img"
+                >
+                <figcaption class="cnn-widget-latest-news__figure-caption">
+                  ${a.title}
+                </figcaption>
+              </figure>
+            </a>
+          </li>
+        `;s.insertAdjacentHTML("beforeend",h)})}}isValidHexColor(e){return/^#?([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/.test(e)}}class w{async init(e){if(e.enable!=="badge")return;const t=encodeURIComponent(window.location.pathname.replace(/[^a-zA-Z0-9/_-]/g,"")),r=`${e.home_url}/wp-json/partners/v1/badge?page_path=${t}`,n=await g(r);this.renderBadge(n)}renderBadge(e){const t=e.partner_name||"parceiro",r=u(t),n="https://www.cnnbrasil.com.br/",s=new URLSearchParams({utm_source:r,utm_medium:"selo_lateral",utm_campaign:"cnn_parceiros"}),c=`${n}?${s.toString()}`,o=atob(e.layout).replace("__BADGE_URL__",c),a=document.querySelector("body");a&&a.insertAdjacentHTML("afterbegin",o)}}async function f(i){i.enable.includes("menu")?await new p().init(i):i.enable.includes("badge")&&await new w().init(i),await new _().init(i)}return d.init=f,Object.defineProperty(d,Symbol.toStringTag,{value:"Module"}),d}({});
+
+
+
+    		setTimeout(() => {
+        		cnn_sdk.init(cnn_sdk_params);
+    		}, 0);
+		

@@ -1,0 +1,33 @@
+import{a as e}from"../chunks/B1EIpwo-.min.js";import{n as t,t as n}from"../chunks/Cvxr6iUJ.min.js";import{n as r,o as i,t as a}from"../chunks/Do0Gd49H.min.js";import{t as o}from"../chunks/DTscAdZo.min.js";import{t as s}from"../chunks/CzOe-mPf.min.js";import{t as c}from"../chunks/D-iCnBvz.min.js";import{t as l}from"../chunks/DCwoZVnS.min.js";import{t as u}from"../chunks/DoF6ALY1.min.js";import"./DIe2DXUD.min.js";import{i as d}from"../chunks/B2MLm1xz.min.js";import{t as f}from"../chunks/DXRCcriY.min.js";import{t as p}from"../chunks/B3KLIx2E.min.js";var m=`:host{--badge-margin-bottom:0;z-index:3;display:inline-flex}:host .container{align-items:center;width:fit-content;display:flex;position:relative}:host .hover-area{cursor:help;align-items:center;width:max-content;display:flex}:host .trigger{background:0 0;border:none;justify-content:center;align-items:center;gap:6px;padding:0;display:flex}@media (width<=1023px){:host .trigger{position:relative}:host .trigger:before{content:"";width:100%;min-width:48px;height:100%;min-height:48px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}}:host .trigger:hover{cursor:help}:host svg{color:var(--tooltip-icon-color,#1967d2);width:16px;height:16px;display:inline-block}:host([tooltip-only]) .container,:host([tooltip-only]) .tooltip-wrapper{display:inline}:host([no-popover]) .trigger{color:inherit;cursor:default}:host([no-popover]) .trigger:hover{cursor:default}:host([no-popover]) .trigger:before{display:none}`,h=class extends a{constructor(...e){super(...e),this.noPopover=!1,this.hasSlotController=new f(this)}static{this.styles=e(m)}firstUpdated(){this.popoverElement=this.querySelector(`gws-popover`),this.popoverElement.addEventListener(`toggle`,()=>this.requestUpdate()),this.popoverElement.attachTrigger(this.triggerElement),this.triggerElement.addEventListener(`focusin`,this.handleFocusIn.bind(this)),this.triggerElement.addEventListener(`focusout`,this.handleFocusOut.bind(this))}handleFocusIn(){this.noPopover||this.showPopoverElement()}handleFocusOut(e){e.relatedTarget&&this.popoverElement.contains(e.relatedTarget)||this.requestHidePopover(e)}showPopoverElement(){this.noPopover||(this.sendTrackingPayload(`hover`),this.popoverElement.show())}togglePopoverElement(){this.noPopover||(this.sendTrackingPayload(`click`),this.popoverElement.toggle())}requestHidePopover(e){if(e instanceof FocusEvent){let t=new MouseEvent(`mouseleave`,{relatedTarget:e.relatedTarget});this.popoverElement.requestHide(t)}else this.popoverElement.requestHide(e)}sendTrackingPayload(e){d({event:`trackEvent`,eventCategory:this.trackingEvent,eventAction:this.trackingAction?.replace(`[event]`,e),eventLabel:this.trackingLabel})}renderInfoIcon(){return i`<svg
+      version="1.2"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 16 16"
+      width="16"
+      height="16"
+    >
+      <style></style>
+      <path
+        fill="currentColor"
+        fill-rule="evenodd"
+        d="m8 14.7q-1.4 0-2.6-0.6-1.2-0.5-2.1-1.4-0.9-0.9-1.4-2.1-0.6-1.2-0.6-2.6 0-1.4 0.6-2.6 0.5-1.2 1.4-2.1 0.9-0.9 2.1-1.4 1.2-0.6 2.6-0.6 1.4 0 2.6 0.6 1.2 0.5 2.1 1.4 0.9 0.9 1.4 2.1 0.6 1.2 0.6 2.6 0 1.4-0.6 2.6-0.5 1.2-1.4 2.1-0.9 0.9-2.1 1.4-1.2 0.6-2.6 0.6zm0-1.4q2.2 0 3.8-1.5 1.5-1.6 1.5-3.8 0-2.2-1.5-3.8-1.6-1.5-3.8-1.5-2.2 0-3.8 1.5-1.5 1.6-1.5 3.8 0 2.2 1.5 3.8 1.6 1.5 3.8 1.5zm-0.7-6h1.4v4h-1.4zm0.2-1.5q-0.2-0.2-0.2-0.5 0-0.3 0.2-0.4 0.2-0.2 0.5-0.2 0.3 0 0.5 0.2 0.2 0.1 0.2 0.4 0 0.3-0.2 0.5-0.2 0.2-0.5 0.2-0.3 0-0.5-0.2z"
+      />
+    </svg>`}render(){let e=this.hasSlotController.test(`default`),t=this.tooltipAriaNodes.map(e=>e.textContent?e.textContent:``).join(``).trim();return i`<aside
+          class=${l({container:!0})}
+        >
+          <button
+            class="trigger"
+            ?disabled=${this.noPopover}
+            aria-expanded=${this.noPopover?r:u(this.popoverElement?.open)}
+            aria-label=${e?r:`Open Tooltip: ${t}`}
+            @touchstart=${this.togglePopoverElement}
+            @mouseenter=${this.showPopoverElement}
+            @mouseleave=${e=>this.requestHidePopover(e)}
+          >
+            <slot></slot>
+            ${this.noPopover?r:i`<slot name="icon"
+                    >${this.tooltipOnly?``:this.renderInfoIcon()}</slot
+                  >`}
+          </button>
+        </aside>
+        <slot name="popover" class="popover"></slot>
+      </div>`}};p([t({type:Boolean,attribute:`tooltip-only`,reflect:!0})],h.prototype,`tooltipOnly`,void 0),p([t({type:Boolean,attribute:`no-popover`,reflect:!0})],h.prototype,`noPopover`,void 0),p([o(`.trigger`)],h.prototype,`triggerElement`,void 0),p([n()],h.prototype,`popoverElement`,void 0),p([t({attribute:`data-g-label`})],h.prototype,`trackingLabel`,void 0),p([t({attribute:`data-g-action`})],h.prototype,`trackingAction`,void 0),p([t({attribute:`data-g-event`})],h.prototype,`trackingEvent`,void 0),p([s({slot:`popover`,flatten:!0})],h.prototype,`tooltipAriaNodes`,void 0),h=p([c(`gws-tooltip`)],h);

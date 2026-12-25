@@ -1,0 +1,691 @@
+(function () {
+    //v261214a
+    const targetDocument = window.frameElement && window.frameElement.ownerDocument ? window.frameElement.ownerDocument : document;
+    const entryScript = document.currentScript;
+    // The page window. Inside a GAM creative, window is the iframe.
+    const trvWin = targetDocument.defaultView || window;
+    const TRV_OFF = ['0', 'false', 'off', 'no'];
+    const TRV_KEY = '__trvSmartSpa';
+
+    // One instance per page session. A new call of this file only re-checks the current page.
+    if (trvWin[TRV_KEY]) {
+        try { trvWin[TRV_KEY].check('reentry'); } catch (e) { }
+        return;
+    }
+
+    const isMobile = trvWin.matchMedia?.("(max-width: 767px)")?.matches || false;
+
+    // Add On - Section header: sibling before the container (customHtml beforebegin), fixed 34px + 6px margin
+    const HEADER_HTML = '<div class="trv-spa-head" style="display: flex; align-items: center; justify-content: space-between; height: 34px; padding: 0 4px 6px; background: #fafafa; font-family: Lexend, sans-serif;">' +
+        '<span style="font-size: 18px; font-weight: 500; color: rgb(23, 23, 23);">&Uacute;ltimos v&iacute;deos</span>' +
+        '<a href="https://canaltech.com.br/video/" style="display: inline-flex; align-items: center; height: 28px; padding: 0 14px; border: 0.75px solid rgba(23, 23, 23, 0.2); border-radius: 100px; font-size: 14px; color: rgb(23, 23, 23); text-decoration: none;">ver tudo &rsaquo;</a></div>';
+    // END Add on
+
+    const config = {
+        targets: [
+            {
+                // Beside the publisher slot (sibling before it); the style hides the slot
+                selector: '#div-video-ad-desktop, #div-video-ad-mobile',
+                index: 0,
+                position: 'b',
+                customHtml: [   { html: HEADER_HTML, position: 'beforebegin' },
+                                { html: '<style> #div-video-ad-desktop, #div-video-ad-mobile { display: none; } </style>', position: 'afterend' }]
+            },{
+                // Inside the publisher 16:9 slot: 40px header * 16/9 = 72px narrower, so header + player = slot height
+                selector: '#truvidPos',
+                index: 0,
+                position: 'p',
+                customHtml: [   { html: HEADER_HTML, position: 'beforebegin' },
+                                { html: '<style> #div-video-ad-desktop, #div-video-ad-mobile { display: none; } </style>', position: 'afterend' }]
+            },
+            {
+                selector: '#content-news .contents > p',
+                index: isMobile ? 2 : 4,
+                position: isMobile ? 'b' : 'a',
+                lastResort: true,
+                customHtml: [   { html: HEADER_HTML, position: 'beforebegin' },
+                                { html: '<style> #div-video-ad-desktop, #div-video-ad-mobile { display: none; } </style>', position: 'afterend' }]
+            }
+        ],
+
+        // Add On - Dynamic Configuration (WID / PID) by selector
+        // wid: { ".your-selector": 11111, "default": 6044 },
+        wid: 9332,
+        pid: 1624,
+        acc: 455
+    };
+
+    const mandatoryStyles = { maxWidth: 'calc(100% - ( 38px * 16/9 ))', margin: '0 auto 24px'};
+
+
+    // Add On - SPA settings
+    const spa = {
+        // First load only: the slot component sets this flag after it mounts (post hydration).
+        waitFor: { ready: () => trvWin.adContainerReadyFired === true, timeout: 6000 },
+        pollMs: 200,
+        routeWindowMs: 6000,
+        // On a route change the old page is still in the DOM: wait for the new title (or this grace).
+        renderGraceMs: 1500,
+        // After an insert or a keep, confirm the container survived React (desktop/mobile swap, remount).
+        // The last check also catches a competitor that claims the slot after we went in.
+        verifyAt: [1000, 3000, 8000],
+        maxReinserts: 2,
+        // Competitor: an existing .CLT_VIDEO (even empty, still loading) wins; in its sections it gets waitMs to appear.
+        yieldTo: { sections: ['/redes-sociais/', '/carros/'], selector: '.CLT_VIDEO', waitMs: 5000 },
+        // Article rendered with no video slot at all: lastResort goes in right away.
+        lastResortWhen: () => !!targetDocument.querySelector('#content-news .contents > p') &&
+            !targetDocument.querySelector('[class*="[&>.videoAdPos]"], .videoAdPos, .CLT_VIDEO')
+    };
+    // END Add on
+
+
+
+    //#region Add On - Diagnostics (1 of 2)
+    // Add On - Diagnostics (1 of 2). ?trv_debug=1 (also bare, =true/on/yes;
+    // off with =0/false/off/no; aliases trvdebug, testetrv). Sticky per tab.
+    const TRV_DEBUG = (function () {
+        let v = null;
+        try {
+            const qs = new URLSearchParams(trvWin.location.search || '');
+            const k = ['trv_debug', 'trvdebug', 'testetrv'].find(k => qs.has(k));
+            if (k) v = String(qs.get(k) || '1').toLowerCase();
+        } catch (e) { }
+        try {
+            const s = trvWin.sessionStorage;
+            if (v === null) v = s ? s.getItem('trv_debug') : null;
+            else if (TRV_OFF.indexOf(v) === -1) s.setItem('trv_debug', v);
+            else s.removeItem('trv_debug');
+        } catch (e) { }
+        if (v === null && trvWin.trv_debug === true) v = '1';
+        const on = v !== null && TRV_OFF.indexOf(v) === -1;
+        if (on) { try { trvWin.trv_debug = true; } catch (e) { } }
+        return on;
+    })();
+
+    // Mirror of the console. Export: copy(JSON.stringify(trv_report, null, 2))
+    const trvReport = TRV_DEBUG ? (trvWin.trv_report = trvWin.trv_report || {
+        url: (function () { try { return trvWin.location.href; } catch (e) { return 'n/a'; } })(),
+        userAgent: trvWin.navigator?.userAgent || 'n/a',
+        startedAt: new Date().toISOString(),
+        environment: null, delivery: [], targets: [], loader: [], players: [], routes: [],
+        override: null, errors: [], traps: null, floating: [], log: []
+    }) : null;
+
+    const trvSay = (m) => (...a) => {
+        if (!TRV_DEBUG) return;
+        console[m]('[TRV unified]', ...a);
+        trvReport.log.push({ at: Math.round(trvWin.performance?.now?.() || 0), level: m, message: a[0],
+                             data: a.length > 1 ? (a.length === 2 ? a[1] : a.slice(1)) : undefined });
+    };
+    const trvLog = trvSay('info');
+    const trvWarn = trvSay('warn');
+
+    const trvDescribe = (n) => n && n.tagName
+        ? n.tagName.toLowerCase() + (n.id ? '#' + n.id : '') +
+          (n.classList?.length ? '.' + Array.from(n.classList).join('.') : '')
+        : String(n);
+
+    // Ancestors that trap position: fixed. Invariant: the player must have none.
+    function trvTraps(el) {
+        const P = [['transform', 'none'], ['filter', 'none'], ['backdropFilter', 'none'],
+                   ['perspective', 'none'], ['contain', 'none'],
+                   ['contentVisibility', 'visible'], ['willChange', 'auto']];
+        const out = [];
+        for (let n = el.parentElement; n && n !== targetDocument.documentElement; n = n.parentElement) {
+            const cs = trvWin.getComputedStyle(n);
+            const hit = P.filter(([p, neutral]) => cs[p] && cs[p] !== neutral).map(([p]) => p + ': ' + cs[p]);
+            if (hit.length) out.push(trvDescribe(n) + ' -> ' + hit.join(', '));
+        }
+        try { if (trvWin.top !== trvWin) out.push('inside a frame we did not escape'); } catch (e) { }
+        return out;
+    }
+
+    function trvFloaterCheck(el) {
+        if (trvWin.__trvFloaterChecked) return;
+        trvWin.__trvFloaterChecked = true;
+        const traps = trvReport.traps = trvTraps(el);
+        if (traps.length) trvWarn('an ancestor traps position: fixed - the floating player will be stuck in it:', traps);
+        else trvLog('floater check ok');
+    }
+
+    function trvEnv(el) {
+        if (trvWin.__trvEnvLogged) return;
+        trvWin.__trvEnvLogged = true;
+        const perf = trvWin.performance;
+        const at = Math.round(perf?.now?.() || 0);
+        const nav = perf?.getEntriesByType?.('navigation')?.[0] || null;
+        const dcl = nav?.domContentLoadedEventEnd || 0;
+        const load = nav?.loadEventEnd || 0;
+        const conn = trvWin.navigator?.connection || {};
+        // px. slotDepth only means something in the load sample.
+        const measure = () => {
+            const b = el.getBoundingClientRect();
+            const top = Math.round(b.top + (trvWin.scrollY || 0));
+            const pageH = targetDocument.documentElement.scrollHeight || 0;
+            return { slotTop: top, pageHeight: pageH, w: Math.round(b.width), h: Math.round(b.height),
+                     slotDepth: pageH ? Math.round(top / pageH * 100) : null,
+                     inViewport: b.top < (trvWin.innerHeight || 0) && b.bottom > 0 };
+        };
+        const env = trvReport.environment = {
+            calledAt: at + 'ms',
+            readyState: targetDocument.readyState,
+            phase: !dcl ? 'before DOMContentLoaded' : !load ? 'between DOMContentLoaded and load' : 'after load',
+            ttfb: nav ? Math.round(nav.responseStart) + 'ms' : 'n/a',
+            domContentLoaded: dcl ? Math.round(dcl) + 'ms' : 'pending',
+            load: load ? Math.round(load) + 'ms' : 'pending',
+            samples: { atInsert: measure() },
+            viewport: (trvWin.innerWidth || 0) + 'x' + (trvWin.innerHeight || 0),
+            scrollY: Math.round(trvWin.scrollY || 0),
+            visibility: targetDocument.visibilityState,
+            network: conn.effectiveType || 'n/a',
+            saveData: !!conn.saveData,
+            gptOnPage: !!trvWin.googletag?.apiReady
+        };
+        trvLog('environment', env);
+        const settle = (name) => {
+            const m = env.samples[name] = measure();
+            trvLog(name + ' fired ' + (Math.round(perf.now()) - at) + 'ms after us', m);
+            if (name === 'load' && (!m.w || !m.h))
+                trvWarn('the container has no box after load - hidden ancestor, or a width that never resolved', m);
+        };
+        if (!dcl) targetDocument.addEventListener('DOMContentLoaded', () => settle('domContentLoaded'), { once: true });
+        if (!load) trvWin.addEventListener('load', () => settle('load'), { once: true });
+        else env.samples.load = measure();
+    }
+
+    function trvWatchFloater(container) {
+        if (trvWin.__trvFloaterWatched) return;
+        trvWin.__trvFloaterWatched = true;
+        const SEL = '.trvdfloater';
+        const SETTLE_MS = 600;
+        const find = () => container.querySelector(SEL) || targetDocument.querySelector(SEL);
+        let floating = false;
+
+        const inspect = (f) => {
+            const r = f.getBoundingClientRect();
+            const W = trvWin.innerWidth || 0, H = trvWin.innerHeight || 0;
+            const where = Math.round(r.width) + 'x' + Math.round(r.height) +
+                          ' at ' + Math.round(r.left) + ',' + Math.round(r.top);
+            const off = [
+                r.right <= 0 ? 'fully past the left edge' : r.left < 0 ? Math.round(-r.left) + 'px past the left edge' : null,
+                r.left >= W ? 'fully past the right edge' : r.right > W ? Math.round(r.right - W) + 'px past the right edge' : null,
+                r.bottom <= 0 ? 'fully above the top edge' : r.top < 0 ? Math.round(-r.top) + 'px above the top edge' : null,
+                r.top >= H ? 'fully below the bottom edge' : r.bottom > H ? Math.round(r.bottom - H) + 'px below the bottom edge' : null
+            ].filter(Boolean);
+            if (off.length) {
+                const v = { verdict: 'outside the viewport', off: off, floater: where,
+                            viewport: W + 'x' + H, traps: trvTraps(f) };
+                trvReport.floating.push(v);
+                trvWarn('the floating player is NOT fully in the viewport: ' + off.join(', '), v);
+                return;
+            }
+            const over = [];
+            [['center', r.left + r.width / 2, r.top + r.height / 2],
+             ['top left', r.left + 2, r.top + 2], ['top right', r.right - 2, r.top + 2],
+             ['bottom left', r.left + 2, r.bottom - 2], ['bottom right', r.right - 2, r.bottom - 2]
+            ].forEach(([name, x, y]) => {
+                const stack = targetDocument.elementsFromPoint(x, y);
+                const i = stack.findIndex(n => n === f || f.contains(n));
+                const above = (i === -1 ? stack : stack.slice(0, i))
+                    .filter(n => n !== targetDocument.body && n !== targetDocument.documentElement);
+                if (above.length) over.push(name + ': ' + above.map(trvDescribe).join(' > '));
+            });
+            const v = over.length ? { verdict: 'covered', floater: where, covered: over }
+                                  : { verdict: 'ok', floater: where };
+            trvReport.floating.push(v);
+            if (over.length) trvWarn('something is painted ON TOP of the floating player', v);
+            else trvLog('floating ok - fully in the viewport, nothing on top', where);
+        };
+
+        const sample = () => {
+            const f = find();
+            if (!!f === floating) return;
+            floating = !!f;
+            if (floating) trvWin.setTimeout(() => { const n = find(); if (n?.isConnected) inspect(n); }, SETTLE_MS);
+        };
+        new trvWin.MutationObserver(sample).observe(container, { subtree: true, attributes: true, attributeFilter: ['class'] });
+        sample();
+    }
+
+    // Published only while debugging.
+    if (TRV_DEBUG) {
+        window.trv_log = trvLog;
+        window.trv_warn = trvWarn;
+        window.trv_push = (k, v) => { (trvReport[k] = trvReport[k] || []).push(v); };
+        window.trv_note = (k, v) => { trvReport[k] = v; trvLog(k, v); };
+        window.trv_diag = (el, delivery) => {
+            const d = Object.assign({}, delivery, { on: trvDescribe(delivery.on) });
+            trvReport.delivery.push(d);
+            trvLog('delivering', d);
+            trvFloaterCheck(el);
+            trvEnv(el);
+            trvWatchFloater(el);
+        };
+
+        // Capped at 20. Cross-origin scripts arrive as "Script error." with no
+        // file or line, so treat the truvid flag as a hint, never as proof.
+        const trvErr = (m, src, ln) => trvReport.errors.length < 20 &&
+            trvReport.errors.push({ at: Math.round(trvWin.performance?.now?.() || 0),
+                                    message: String(m), source: String(src || ''), line: ln ?? null,
+                                    truvid: /trvdp|truvid/i.test(String(src) + String(m)) });
+        trvWin.addEventListener('error', (e) => trvErr(e.message, e.filename, e.lineno), true);
+        trvWin.addEventListener('unhandledrejection', (e) => trvErr(e.reason?.message || e.reason, e.reason?.stack));
+
+        // Getters only - nothing here changes player state. try/catch is load
+        // bearing: ins.js calls onTruvidPlayerAdded directly, so a throw would
+        // land in the player's init. Playlist can be empty there: retry once.
+        try {
+            const prevDiag = trvWin.onTruvidPlayerAdded;
+            trvWin.onTruvidPlayerAdded = function (p) {
+                if (typeof prevDiag === 'function') { try { prevDiag.apply(this, arguments); } catch (e) { } }
+                try {
+                    const read = (readAt) => {
+                        const po = p?.playerObject;
+                        const pl = po?.getPlaylistContent?.();
+                        const ok = Array.isArray(pl) && pl.length > 0;
+                        const snap = {
+                            readAt: readAt,
+                            tagVersion: (trvWin.performance?.getEntriesByType?.('resource') || [])
+                                .map(e => (e.name.match(/\/scripts\/v([\d.]+)\/ins\.js/) || [])[1]).find(Boolean) || 'n/a',
+                            wid: po?.getWidgetId?.() ?? null,
+                            widgetType: po?.getWidgetType?.() ?? null,
+                            playlistVideos: ok ? pl.length : 'pending',
+                            smartWaterfall: po?.isSmartWaterfallEnabled?.() ?? null,
+                            strategy: po?.getSmartWaterfallStrategy?.() ?? null
+                        };
+                        trvReport.players.push(snap);
+                        trvLog('player', snap);
+                        return ok;
+                    };
+                    if (!read('playerAdded') && typeof p?.on === 'function')
+                        p.on('playerReady', () => { try { read('playerReady'); } catch (e) { } });
+                } catch (e) { trvWarn('player snapshot failed', e); }
+            };
+        } catch (e) { trvWarn('player snapshot not installed', e); }
+    }
+    // END Add on (1 of 2)
+    //#endregion
+
+
+    //#region Add On - Custom background for floating player
+    // Add On - Custom background for floating player.
+    try {
+        const prevOnAdded = trvWin.onTruvidPlayerAdded;
+        trvWin.onTruvidPlayerAdded = function () {
+            if (typeof prevOnAdded === 'function') {
+                try { prevOnAdded.apply(this, arguments); } catch (e) { }
+            }
+            if (targetDocument.querySelector('.trv-floater-bg')) return;
+            let c = 0;
+            const i = trvWin.setInterval(() => {
+                const container = targetDocument.querySelector('.trv-player-container');
+                if (!container) { if (++c > 50) trvWin.clearInterval(i); return; }
+                trvWin.clearInterval(i);
+                if (container.querySelector('.trv-floater-bg')) return;
+                const bg = targetDocument.createElement('div');
+                bg.className = 'trv-floater-bg';
+                container.appendChild(bg);
+            }, 250);
+        };
+        window.trv_log?.('floater bg handler installed');
+    } catch (e) { window.trv_warn?.('floater bg handler not installed', e); }
+    //END Add on
+    //#endregion
+
+
+
+    //#region Add On - Force widget/pid/acc
+    // Add On - Force widget/pid/acc (trv_override + legacy testetrv) - SPA safe
+    // Guards live on trvWin: each GAM creative gets a fresh iframe window.
+    if (!trvWin.__truvidTestApplied) {
+        const p = new URLSearchParams(trvWin.location.search || '');
+        const OVERRIDE_KEYS = ['trv_override', 'testetrv'];
+        const PARAMS = ['wid', 'pid', 'acc'];
+
+        // Detecta se a URL pede override
+        const urlKey = OVERRIDE_KEYS.find(k => p.has(k));
+        const urlValue = urlKey ? String(p.get(urlKey) || '1').toLowerCase() : null;
+        const urlWants = urlValue !== null && TRV_OFF.indexOf(urlValue) === -1;
+        const globalWants = !!(trvWin.__trvOverride && trvWin.__trvOverride.override);
+
+        if (urlWants || globalWants) {
+            trvWin.__truvidTestApplied = true;
+
+            // Fonte: URL tem prioridade. Se veio da URL, grava no global.
+            const source = urlWants
+                ? Object.assign(trvWin.__trvOverride = Object.fromEntries(p), { override: true })
+                : trvWin.__trvOverride;
+
+            const direct = source.direct != null && TRV_OFF.indexOf(String(source.direct).toLowerCase()) === -1;
+            window.trv_note?.('override', { from: urlWants ? 'url' : 'global', direct: direct,
+                                            wid: source.wid ?? null, pid: source.pid ?? null, acc: source.acc ?? null });
+
+            if (direct) {
+                // Isolado: só o que veio na URL
+                const v = Object.fromEntries(
+                    PARAMS.map(k => [k, source[k] != null && !isNaN(Number(source[k])) ? Number(source[k]) : null])
+                );
+                insertWidgetScript(v.acc, v.wid, { pid: v.pid, direct: true });
+                return;
+            }
+
+            // Piggyback: só sobrescreve o que foi informado
+            PARAMS.forEach(k => {
+                if (source[k] != null) {
+                    const n = Number(source[k]);
+                    if (!isNaN(n)) {
+                        config[k] = n;
+                        if (config.targets) config.targets.forEach(t => t[k] = n);
+                    }
+                }
+            });
+        }
+    }
+    // END Add on
+    //#endregion
+
+
+
+    // Resolve sem mutar o config: aceita numero (ex: 6044) ou pares { ".seletor": wid, "default": wid }
+    function resolveBySelector(value) {
+        if (!value || typeof value !== 'object' || Array.isArray(value)) return value;
+        const match = Object.keys(value).find(s => s !== 'default' && targetDocument.querySelector(s));
+        return match ? value[match] : value.default;
+    }
+
+    function processTargets(targetsList, allowLastResort, elapsed) {
+        if (!targetsList || !Array.isArray(targetsList)) return false;
+
+        const skip = (t, reason, data) => {
+            window.trv_push?.('targets', { selector: t.selector ?? null, verdict: 'skipped', reason: reason, data: data });
+            window.trv_log?.('skip - ' + reason, data);
+        };
+
+        for (const target of targetsList) {
+
+            // Add On - SPA: lastResort only when allowed; minWaitMs holds a target back on each page
+            if (target.lastResort && !allowLastResort) continue;
+            if (target.minWaitMs && (elapsed || 0) < target.minWaitMs) continue;
+            // END Add on
+
+            const currentHostname = targetDocument.location.hostname;
+            if (target.subdomains && !target.subdomains.some(sub => currentHostname.split('.').includes(sub))) { skip(target, 'subdomains', { want: target.subdomains, got: currentHostname }); continue; }
+
+            const currentPathname = targetDocument.location.pathname;
+            if (target.pathnames && !target.pathnames.includes(currentPathname)) { skip(target, 'pathnames', { want: target.pathnames, got: currentPathname }); continue; }
+            if (target.pathIncludes && !target.pathIncludes.some(path => currentPathname.includes(path))) { skip(target, 'pathIncludes', { want: target.pathIncludes, got: currentPathname }); continue; }
+
+            const selector = target.selector;
+            if (selector === undefined) { skip(target, 'no selector', target); continue; }
+
+            const index = typeof target.index === 'number' ? target.index : 0;
+
+            const isCS = selector === 'current-script';
+            const matches = isCS ? null : targetDocument.querySelectorAll(selector);
+            let targetElement = isCS
+                ? ((targetDocument !== document && window.frameElement) || entryScript || null)
+                : matches[index] || null;
+            if (!targetElement) { allowLastResort && skip(target, 'no element', { selector: selector, index: index, matched: matches ? matches.length : 0 }); continue; }
+
+            const gamSlot = isCS && window.frameElement && targetElement.closest('[data-google-query-id], [id^="div-gpt-ad"]');
+            gamSlot && (targetElement = gamSlot, gamSlot.style.setProperty('display', 'none', 'important'));
+
+            const wid = resolveBySelector(target.wid || config.wid);
+            const pid = resolveBySelector(target.pid || config.pid);
+            const acc = target.acc || config.acc;
+            wid == null && window.trv_warn?.('wid did not resolve - the request will be init/undefined.js', target.wid || config.wid);
+            const chain = config.chainsToCustomCode?.[wid];
+            const skipAutoplay = target.notApplyTrvdpAutoplay || !!chain?.notApplyTrvdpAutoplay;
+
+            const div = targetDocument.createElement('div');
+                div.id = 'trvdp-container-' + Math.random().toString(36).substring(2, 10);
+                Object.assign(div.style, target.ignoreMandatoryStyles ? {} : mandatoryStyles, target.styles || {});
+                div.classList.add(...(skipAutoplay ? [] : ['trvdp-autoplay']), 'trvdp-container-wid-' + wid, ...(target.classes ?? []));
+
+            if (target.position === 'i' || target.position === 'p') {
+                if (target.position === 'i') targetElement.innerHTML = '';
+                targetElement.appendChild(div);
+            } else if (targetElement.parentNode) {
+                targetElement.parentNode.insertBefore(div, target.position === 'b' ? targetElement : targetElement.nextSibling);
+            }
+
+            // Add On - SPA: remember our container (and the customHtml siblings) for keep/verify/replace
+            spaState.container = div;
+            spaState.extras = [];
+            // END Add on
+
+            // customHtml: a string (goes inside, at the end) or { html, position },
+            if (target.customHtml) {
+                [].concat(target.customHtml).forEach((piece) => {
+                    const html = typeof piece === 'string' ? piece : piece?.html;
+                    const where = (typeof piece === 'string' ? '' : piece?.position) || 'beforeend';
+                    if (!html) return;
+                    if (['beforebegin', 'afterbegin', 'beforeend', 'afterend'].indexOf(where) === -1) {
+                        window.trv_warn?.('customHtml - unknown position, ignored:', where);
+                        return;
+                    }
+                    if (!div.parentNode && (where === 'beforebegin' || where === 'afterend')) {
+                        window.trv_warn?.('customHtml - ' + where + ' needs the container in the DOM, ignored');
+                        return;
+                    }
+                    div.insertAdjacentHTML(where, html);
+                    // Add On - SPA: siblings we add are replaced together with the container
+                    where === 'beforebegin' && spaState.extras.push(div.previousElementSibling);
+                    where === 'afterend' && spaState.extras.push(div.nextElementSibling);
+                    // END Add on
+                    window.trv_log?.('customHtml inserted', where);
+                });
+            }
+
+            try { window.frameElement && (window.frameElement.style.display = 'none'); } catch (e) { }
+
+            // Add On - Diagnostics (2 of 2)
+            window.trv_diag?.(div, { selector: selector, index: index, position: target.position || 'a',
+                                     on: targetElement, container: div.id, wid: wid, pid: pid, acc: acc,
+                                     route: targetDocument.location.pathname,
+                                     gam: gamSlot ? { id: gamSlot.id || null, queryId: gamSlot.getAttribute('data-google-query-id') } : null,
+                                     chainsToCustomCode: !!chain });
+            // END Add on (2 of 2)
+
+            insertWidgetScript(acc, wid, {
+                element: div,
+                method: 'append',
+                pid: pid,
+                direct: !!chain?.direct
+            });
+
+
+            // Add On - Call unified script for extra wid
+            if (target.extraWid) {processTargets(config.extraTargets);}
+            // END Add on
+
+            return true;
+        }
+        return false;
+    }
+
+    // Returns 'kept' | 'blocked' | 'inserted' | false (false = keep looking)
+    function insertTruvidScript(allowLastResort, elapsed) {
+        if (spaState.container && spaState.container.isConnected) return 'kept';
+        if (targetDocument.querySelector('.trvdp-autoplay')) { window.trv_warn?.('blocked - a .trvdp-autoplay container is already on the page'); return 'blocked'; } // Prevent multiple insertions
+
+        // Add On - Yield to competitor: once it claimed the slot it wins; in its sections it gets priority time
+        const y = spa.yieldTo;
+        const rival = y && targetDocument.querySelector(y.selector);
+        if (rival) { window.trv_warn?.('blocked - Competitor claimed the slot (' + y.selector + ')'); return 'blocked'; }
+        if (y && (elapsed || 0) < y.waitMs && y.sections.some(p => targetDocument.location.pathname.indexOf(p) === 0)) return false;
+        // END Add on
+
+        return processTargets(config.targets, allowLastResort, elapsed) ? 'inserted' : false;
+    }
+
+    function insertWidgetScript(acc = config.acc, wid, options = {}) {
+        const pid = options.pid || config.pid;
+        const element = options.element || null;
+        const method = options.method || 'append';
+
+        if (!element && targetDocument.querySelector('.trvdp-autoplay')) { window.trv_warn?.('skipped - the page already has a delivery'); return true; }
+        if (element && element.querySelector('.trvdp-autoplay')) { window.trv_warn?.('skipped - the container already has a delivery'); return true; }
+
+        //UTILIZAR APENAS SE UNIFIED TAG
+        // Calls unified if same wid - descomentar este bloco e remover o NOT UNIFIED TAG abaixo
+        /*if (wid === resolveBySelector(config.wid) && typeof trvInit === "function") {
+            trvInit(acc, wid, {
+                element: element || targetDocument.body,
+                method: method,
+                pid: pid
+            });
+            return true;
+        }*/
+        //UNIFIED END
+
+        // NOT UNIFIED TAG - remover este bloco ao usar o trvInit acima
+        const script = targetDocument.createElement('script');
+        script.id = 'trvdp-script-' + wid;
+        script.async = true;
+        script.type = 'text/javascript';
+        options.direct && !acc && window.trv_warn?.('direct requested without acc - falling back to the go.trvdp loader');
+        if (options.direct && acc) {
+            script.src = '//cnt.trvdp.com/js/' + acc + '/' + wid + '.js';
+        } else {
+            script.src = '//go.trvdp.com/init/' + wid + '.js';
+            script.setAttribute('data-pid', pid);
+        }
+        if (window.trv_push) {
+            const t0 = Date.now();
+            const done = (ok) => {
+                window.trv_push('loader', { wid: wid, src: script.src, ok: ok, ms: Date.now() - t0 });
+                ok ? window.trv_log?.('loader loaded', script.src)
+                   : window.trv_warn?.('loader FAILED - adblock, wrong wid or network', script.src);
+            };
+            script.onload = () => done(true);
+            script.onerror = () => done(false);
+        }
+        (element || targetDocument.body)?.appendChild(script);
+        return true;
+        // END NOT UNIFIED TAG
+    }
+
+
+    //#region Add On - SPA (Next.js) persistence
+    // Per page: poll the targets every pollMs for up to routeWindowMs, then stop. On a route change
+    // nothing is evaluated until the new page renders (title changes, or renderGraceMs).
+    // After an insert or a keep, verifyAt checks re-insert if React dropped the container.
+    // Route change: once the new page renders, a player of ours still on the page is replaced by a new
+    // instance (new server call and player load, floater available again).
+    // No fallbackWid: a page without a target gets nothing until the next page.
+    const spaState = { ready: false, path: null, container: null, extras: [], poll: 0, verify: [], reinserts: 0 };
+
+    function removeOurs(why) {
+        [spaState.container].concat(spaState.extras).forEach(n => n && n.remove());
+        spaState.extras = [];
+        window.trv_log?.('removed our player - ' + why, targetDocument.location.pathname);
+    }
+
+    function stopPoll() {
+        trvWin.clearInterval(spaState.poll);
+        spaState.poll = 0;
+    }
+
+    function clearVerify() {
+        spaState.verify.forEach(t => trvWin.clearTimeout(t));
+        spaState.verify = [];
+    }
+
+    function scheduleVerify(path) {
+        clearVerify();
+        spaState.verify = spa.verifyAt.map(ms => trvWin.setTimeout(() => {
+            if (targetDocument.location.pathname !== path) return;
+            // Add On - Yield to competitor: it arrived after us, so it keeps the page
+            if (spa.yieldTo && spaState.container && spaState.container.isConnected && targetDocument.querySelector(spa.yieldTo.selector)) {
+                removeOurs('competitor arrived (' + spa.yieldTo.selector + ')'); clearVerify(); return;
+            }
+            // END Add on
+            if (spaState.container && spaState.container.isConnected) return;
+            if (spaState.reinserts >= spa.maxReinserts) { window.trv_warn?.('container dropped again - giving up on this page', path); return; }
+            spaState.reinserts++;
+            clearVerify();
+            window.trv_warn?.('container dropped by the page - searching again', path);
+            startPage('reinsert');
+        }, ms));
+    }
+
+    function startPage(reason, isRoute) {
+        if (!spaState.ready) return;
+        stopPoll();
+        const path = targetDocument.location.pathname;
+        const title = targetDocument.title;
+        const t0 = Date.now();
+        let replaced = !isRoute;
+        if (reason !== 'reinsert') { spaState.reinserts = 0; clearVerify(); }
+
+        const tick = () => {
+            if (targetDocument.location.pathname !== path) return true;
+            const elapsed = Date.now() - t0;
+            const rendered = !isRoute || targetDocument.title !== title || elapsed >= spa.renderGraceMs;
+            if (!rendered) return false;
+            if (!replaced) {
+                replaced = true;
+                spaState.container && spaState.container.isConnected && removeOurs('route change');
+            }
+            const last = elapsed >= spa.routeWindowMs;
+            const r = insertTruvidScript(last || !!spa.lastResortWhen?.(), elapsed);
+            if (!r && !last) return false;
+            window.trv_log?.('page ' + (r || 'no target') + ' (' + reason + ', ' + elapsed + 'ms)', path);
+            window.trv_push?.('routes', { path: path, reason: reason, result: r || 'no target', ms: elapsed });
+            if (r === 'inserted' || r === 'kept') scheduleVerify(path);
+            return true;
+        };
+
+        if (!tick()) spaState.poll = trvWin.setInterval(() => { tick() && stopPoll(); }, spa.pollMs);
+    }
+
+    function onRoute(reason) {
+        const path = targetDocument.location.pathname;
+        if (path === spaState.path) return false;
+        spaState.path = path;
+        window.trv_log?.('route change (' + reason + ')', path);
+        startPage(reason, true);
+        return true;
+    }
+
+    function installRouteHooks() {
+        ['pushState', 'replaceState'].forEach((m) => {
+            const orig = trvWin.history && trvWin.history[m];
+            if (typeof orig !== 'function') return;
+            trvWin.history[m] = function () {
+                const r = orig.apply(this, arguments);
+                try { onRoute(m); } catch (e) { }
+                return r;
+            };
+        });
+        trvWin.addEventListener('popstate', () => { try { onRoute('popstate'); } catch (e) { } });
+    }
+
+    function whenReady(cb) {
+        const w = spa.waitFor;
+        if (!w || w.ready()) { window.trv_log?.('ready (signal)'); return cb(); }
+        const t0 = Date.now();
+        const i = trvWin.setInterval(() => {
+            const ok = w.ready();
+            if (!ok && Date.now() - t0 < (w.timeout || 6000)) return;
+            trvWin.clearInterval(i);
+            window.trv_log?.('ready (' + (ok ? 'signal' : 'timeout') + ', ' + (Date.now() - t0) + 'ms)');
+            cb();
+        }, spa.pollMs);
+    }
+
+    trvWin[TRV_KEY] = {
+        version: 'v261214a',
+        check: (reason) => { if (!onRoute(reason || 'manual') && !spaState.poll) startPage(reason || 'manual'); }
+    };
+
+    installRouteHooks();
+    whenReady(() => {
+        spaState.ready = true;
+        spaState.path = targetDocument.location.pathname;
+        startPage('first load');
+    });
+    // END Add on
+    //#endregion
+})();

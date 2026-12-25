@@ -1,0 +1,70 @@
+import{a as e}from"../chunks/B1EIpwo-.min.js";import{n as t}from"../chunks/CAKah2gd.min.js";import{a as n,n as r}from"../chunks/B2MLm1xz.min.js";import{n as i,o as a,t as o}from"../chunks/Do0Gd49H.min.js";import{n as s}from"../chunks/Cvxr6iUJ.min.js";import{t as c}from"../chunks/DTscAdZo.min.js";import{t as l}from"../chunks/DCwoZVnS.min.js";import{t as u}from"../chunks/D-iCnBvz.min.js";import{t as d}from"../chunks/B3KLIx2E.min.js";var f=`:host{interpolate-size:allow-keywords}.details{--gws-details-icon-rotation:180deg;border-top:1px solid #dadce0;padding:36px 0 32px;overflow:hidden}.details[open]{--gws-details-icon-rotation:0deg}.details-tos-page{padding:10px 10px 10px 0}.details::details-content{height:0;transition:height .5s cubic-bezier(.65, 0, .35, 1), content-visibility .5s allow-discrete;overflow:clip}.details[open]::details-content{height:auto}@supports (interpolate-size:allow-keywords){.details::details-content{opacity:0;transition:height .5s cubic-bezier(.65, 0, .35, 1), opacity .5s ease, content-visibility .5s allow-discrete}.details[open]::details-content{opacity:1}}.details summary{list-style:none}.details summary.details__question--icon-only{margin:0 24px}.details__question{--annotation:"Subheading Medium";color:#202124;font-family:Google Sans,Google Sans Text,Roboto,Arial,Noto Sans JP,Noto Sans KR,sans-serif}[data-theme=dark]:not([class~=container--override-dark-theme]) .details__question{color:#e8eaed}[data-theme=dark] [class~=container--override-dark-theme] .details__question{color:#202124}.details__question{font-size:1rem;font-weight:500;line-height:1.5}@media (width>=600px){.details__question{font-size:1.125rem;font-weight:500;line-height:1.44444}}@media (width>=1200px){.details__question{font-size:1.25rem;font-weight:500;line-height:1.4}}.details__question{grid-gap:8px;cursor:pointer;text-wrap:pretty;grid-template-columns:1fr 17px;align-items:center;display:grid}.details__question::marker{appearance:none;display:none}.details__question svg{display:block}.details__question ::slotted([slot=icon]){display:inline}.details__question--demo{margin:0 28px}.details__question__content--demo{flex-direction:row;align-items:center;display:flex}.details__question__content__icon{max-width:36px;margin-inline-end:8px}.details__question__icon{rotate:var(--gws-details-icon-rotation);transition:rotate .4s}@media (prefers-reduced-motion:reduce){.details::details-content,.details__question__icon{transition:none}}.details__content{text-wrap:pretty;margin-bottom:0;padding-top:14px}.details__content--demo{margin:0 28px}.details--dual-toggle{border-top:none;padding:0}.details--dual-toggle .details__question,.details--dual-toggle .details__toggle--collapse{--annotation:"Subheading Medium";color:#202124;font-family:Google Sans,Google Sans Text,Roboto,Arial,Noto Sans JP,Noto Sans KR,sans-serif}[data-theme=dark]:not([class~=container--override-dark-theme]) .details--dual-toggle .details__question,[data-theme=dark]:not([class~=container--override-dark-theme]) .details--dual-toggle .details__toggle--collapse{color:#e8eaed}[data-theme=dark] [class~=container--override-dark-theme] .details--dual-toggle .details__question,[data-theme=dark] [class~=container--override-dark-theme] .details--dual-toggle .details__toggle--collapse{color:#202124}.details--dual-toggle .details__question,.details--dual-toggle .details__toggle--collapse{font-size:1rem;font-weight:500;line-height:1.5}@media (width>=600px){.details--dual-toggle .details__question,.details--dual-toggle .details__toggle--collapse{font-size:1.125rem;font-weight:500;line-height:1.44444}}@media (width>=1200px){.details--dual-toggle .details__question,.details--dual-toggle .details__toggle--collapse{font-size:1.25rem;font-weight:500;line-height:1.4}}.details--dual-toggle .details__question,.details--dual-toggle .details__toggle--collapse{color:#1a73e8;grid-template-columns:max-content max-content;justify-content:center}.details--dual-toggle[open] summary{display:none}.details--dual-toggle summary .details__question__icon{rotate:180deg}.details--dual-toggle .details__toggle--collapse{color:#1a73e8;cursor:pointer;background:0 0;border:none;justify-content:center;align-items:center;gap:8px;width:100%;padding:24px 0 0;display:flex}.details--dual-toggle .details__toggle--collapse svg{display:block}.details--dual-toggle .details__content{padding-top:0}`,p=class extends o{constructor(...e){super(...e),this.handleCloseDetails=()=>{this.open&&this.handleToggle(!1)}}static{this.styles=e(f)}connectedCallback(){super.connectedCallback(),this.trackingId&&window.addEventListener(`hashchange`,this.onHashChange.bind(this))}disconnectedCallback(){this.trackingId&&window.removeEventListener(`hashchange`,this.onHashChange),super.disconnectedCallback()}firstUpdated(){this.details.addEventListener(`toggle`,e=>this.dispatchEvent(new CustomEvent(`toggle`,{detail:{event:e},bubbles:!0,composed:!0}))),this.onHashChange(),window.addEventListener(`close-details`,this.handleCloseDetails),this.open&&this.handleToggle(this.open)}onHashChange(e){(e?new URL(e.newURL).hash.substring(1):window.location.hash.substring(1))===this.trackingId&&this.handleToggle(!0)}handleToggle(e){let t=e??!this.open;this.open=t,this.details.open=t,this.open||this.querySelector(`gws-youtube-video`)?.pause()}render(){let e=this.variant===`dual-toggle`,o=e&&this.expandLabel?this.expandLabel:this.question;return a`
+      <details
+        class=${t(`details`,this.pageCategory===`terms`&&`details-tos-page`,e&&`details--dual-toggle`)}
+        part="details"
+      >
+        <summary
+          class=${l({details__question:!0,"details__question--demo":this.variant===`demo`,"details__question--icon-only":this.variant===`icon-only`})}
+          part="summary"
+          @click=${e=>{e.preventDefault(),this.handleToggle()}}
+          data-g-event=${this.trackingEvent||r(this)}
+          data-g-action=${this.trackingAction??`expand: ${n(o)}`}
+          data-g-label="in-page interaction"
+        >
+          <div
+            class=${l({details__question__content:!0,"details__question__content--demo":this.variant===`demo`})}
+            part="question"
+            role=${this.headingLevel?`heading`:i}
+            aria-level=${this.headingLevel??i}
+            editable-field-name=${this.editable?`question`:void 0}
+          >
+            <div class="details__question__content__icon" part="icon-wrapper">
+              <slot name="icon"></slot>
+            </div>
+            ${o&&a`<slot name="question"></slot> ${o}`}
+          </div>
+          <svg
+            class="details__question__icon"
+            part="icon"
+            width="18"
+            height="11"
+            viewBox="0 0 18 11"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              part="icon-path"
+              d="M9 0.333252L0.5 8.83325L2.4975 10.8308L9 4.34242L15.5025 10.8308L17.5 8.83325L9 0.333252Z"
+              fill="#1A73E8"
+            />
+          </svg>
+        </summary>
+        <div
+          class=${l({details__content:!0,"details__content--demo":this.variant===`demo`})}
+          part="details-content"
+        >
+          <slot></slot>
+          ${e?a`
+                <button
+                  class="details__toggle--collapse"
+                  @click=${e=>{e.preventDefault(),this.handleToggle(!1)}}
+                  part="collapse-button"
+                >
+                  ${this.collapseLabel||`Hide features`}
+                  <svg
+                    width="18"
+                    height="11"
+                    viewBox="0 0 18 11"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M9 0.333252L0.5 8.83325L2.4975 10.8308L9 4.34242L15.5025 10.8308L17.5 8.83325L9 0.333252Z"
+                      fill="#1A73E8"
+                    />
+                  </svg>
+                </button>
+              `:``}
+        </div>
+      </details>
+    `}};d([s({type:Boolean,reflect:!0})],p.prototype,`open`,void 0),d([s({type:String,reflect:!1})],p.prototype,`question`,void 0),d([s({type:String,reflect:!1})],p.prototype,`variant`,void 0),d([s({type:String,attribute:`expand-label`})],p.prototype,`expandLabel`,void 0),d([s({type:String,attribute:`collapse-label`})],p.prototype,`collapseLabel`,void 0),d([s({type:Number,attribute:`heading-level`})],p.prototype,`headingLevel`,void 0),d([c(`details`)],p.prototype,`details`,void 0),d([s()],p.prototype,`module`,void 0),d([s()],p.prototype,`pageCategory`,void 0),d([s()],p.prototype,`trackingId`,void 0),d([s({attribute:`tracking-action`})],p.prototype,`trackingAction`,void 0),d([s({attribute:`tracking-event`})],p.prototype,`trackingEvent`,void 0),d([s({type:Boolean,attribute:`editable`})],p.prototype,`editable`,void 0),p=d([u(`gws-details`)],p);

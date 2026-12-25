@@ -1,0 +1,56 @@
+import{a as e}from"../chunks/B1EIpwo-.min.js";import{o as t,t as n}from"../chunks/Do0Gd49H.min.js";import{n as r,t as i}from"../chunks/Cvxr6iUJ.min.js";import{t as a}from"../chunks/DCwoZVnS.min.js";import{t as o}from"../chunks/C_g50Te5.min.js";import{i as s}from"../chunks/B2MLm1xz.min.js";import{t as c}from"../chunks/D-iCnBvz.min.js";import{t as l}from"../chunks/B3KLIx2E.min.js";var u=[`en`,`en_ca`,`en_au`,`en_in`,`en_id`,`en_my`,`en_nz`,`en_ph`,`en_sg`,`en_uk`,`en_us`,`en_ie`,`en_za`],d=class{isMobileOrTablet(){return window.matchMedia(`(max-width: 1023px)`).matches}constructor(e){this.chatLinkListeners=[],this.variant=e?.variant,this.domWatcher=new o,this.observer=new MutationObserver(this.onMutation.bind(this)),this.resizeCallback=()=>this.init(),this.domWatcher.add({element:window,on:`smartResize`,callback:this.resizeCallback}),this.loadChatbot().then(()=>{this.init(),this.initChatbotLinks(),this.isMobileOrTablet()?this.focusMobileChatBot():this.focusChatBot()})}initChatbotLinks(){let e=document.querySelectorAll(`[href="#chatonline"]`);this.clearChatLinkListeners(),e.forEach(e=>{let t=e=>{e.preventDefault(),e.stopImmediatePropagation(),this.requestChatSession()};e.addEventListener(`click`,t),this.chatLinkListeners.push({link:e,handler:t})}),window.location.hash===`#chatonline`&&this.requestChatSession()}clearChatLinkListeners(){this.chatLinkListeners.forEach(({link:e,handler:t})=>{e.removeEventListener(`click`,t)}),this.chatLinkListeners=[]}focusChatBot(){let e=document.getElementById(`cloud-chatbot-container`),t=document.getElementById(`cloud-chatbot-chat-activate-bar-desktop`);e?.setAttribute(`tabindex`,`0`),e?.setAttribute(`role`,`button`),t?.setAttribute(`tabindex`,`-1`),e?.setAttribute(`aria-label`,`Chat with us`),t?.setAttribute(`aria-label`,`Chat with us`),(e?.querySelector(`h2`))?.setAttribute(`aria-hidden`,`true`),e?.addEventListener(`keydown`,e=>{(e.key===`Enter`||e.key===` `)&&(e.preventDefault(),this.requestChatSession())})}focusMobileChatBot(){document.getElementById(`cloud-chatbot-chat-activate-circle-mobile`)?.setAttribute(`aria-label`,`Chat with us`)}init(){let e=document.querySelector(`body`);e&&this.observer.observe(e,{childList:!0}),this.updateCookieBarHeight()}updateCookieBarHeight(){let e=document.querySelector(`#cookieBar`);if(e){let t=e.offsetHeight;document.documentElement.style.setProperty(`--cookie-bar-height`,`${t}px`)}else document.documentElement.style.setProperty(`--cookie-bar-height`,`0px`)}requestChatSession(){document.querySelector(`.chat-activate-bar`)?.click()}async loadChatbot(){if(window.GWS_GLOBAL_SETTINGS===void 0||!u.includes(window.GWS_GLOBAL_SETTINGS.locale)||window.chatbot)return Promise.resolve();if(document.querySelector(`script[src="https://www.gstatic.com/chatbot/api.js"]`))return new Promise(e=>{let t=setInterval(()=>{window.chatbot&&(clearInterval(t),this.handleChatbotLoad(),e())},100)});let e=document.createElement(`script`);return e.src=`https://www.gstatic.com/chatbot/api.js`,e.async=!0,e.defer=!0,document.head.appendChild(e),new Promise(t=>{e.addEventListener(`load`,()=>{this.handleChatbotLoad(),t()}),e.addEventListener(`error`,()=>{console.error(`Failed to load chatbot API.`),t()})})}getText(e=`default`){switch(e){case`ready_to_get_started`:return{bubbleText:`Ready to get started? Chat with us.`,triggerEvent:`_solutions_hello_trigger`};case`contact_sales_get_started`:return{bubbleText:`Ready to get started? Chat with us.`,triggerEvent:`_contact_sales_hello_trigger`};default:return{bubbleText:`Hi there 👋 What brings you to Google Workspace today?`,triggerEvent:`_initial_hello_trigger`}}}handleChatbotLoad(){if(!window.chatbot){console.error(`Chatbot API not found on window after script load.`);return}let{triggerEvent:e,bubbleText:t}=this.getText(this.variant);window.chatbot.api.showActivateChatWithAnalytics({classToAdd:`chatbot`,chatType:`workspace`,lang:window.GWS_GLOBAL_SETTINGS.language,region:window.GWS_GLOBAL_SETTINGS.region,triggerEvent:e,bubbleText:t},e=>{s({event:`trackEvent`,eventCategory:`cloudx chatbot`,eventAction:e?.action||``,eventLabel:e?.label||``,eventDetail:e?.metadata?.eventDetail||``,position:e?.metadata?.position||``,module:e?.metadata?.module||``})})}onMutation(e){e.forEach(e=>{if(e.type===`childList`){let t=!1;e.removedNodes.forEach(e=>{e.id===`cookieBar`&&(t=!0)}),e.addedNodes.forEach(e=>{e.id===`cookieBar`&&(t=!0)}),t&&this.updateCookieBarHeight()}})}dispose(){this.observer.disconnect(),this.clearChatLinkListeners()}},f=`@keyframes fade-in{0%{opacity:0}to{opacity:1}}@keyframes fade-out{0%{opacity:1}to{opacity:0}}@media (width>=1024px){.footer__nav__language-selector{padding-top:35px}[dir=ltr] .footer__nav__language-selector{margin-left:auto}[dir=rtl] .footer__nav__language-selector{margin-right:auto}}.language-selector{color:#424242;--annotation:"Language Selector";text-rendering:optimizelegibility;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-size:.8125rem;font-weight:400;line-height:2}.language-selector:hover .language-selector__label,.language-selector.--visible .language-selector__label{transform:translateY(-50%)}.footer--gmail-app .language-selector.--visible .language-selector__label{transform:translateY(-90%)}@media (width<=1023px){.language-selector{justify-content:flex-start;display:flex}}.language-selector__toggle{appearance:none;color:#424242;cursor:pointer;background:0 0;border:none;height:28px;margin:0;padding:0;display:block;position:relative;overflow:hidden}.language-selector__toggle:hover .language-selector__label{transform:translateY(-50%)}.footer--gmail-app .language-selector__toggle:hover .language-selector__label{transform:translateY(-90%)}.language-selector__icon{vertical-align:top;margin-top:1px;margin-right:2px;display:inline-block}.language-selector__label{text-align:start;transition:transform .5s cubic-bezier(.22,1,.36,1);display:inline-block}.language-selector__label div{padding:5px 0;display:block}.footer__languages{max-height:0;transition:max-height .5s;overflow:hidden}.footer__languages:before{content:"";width:100%;height:16px;display:block}.footer__languages.--visible:before{content:"";border-top:1px solid #dadce0;width:100%;margin-bottom:15px;display:block}@media (width<=1023px){.footer__languages.--visible{max-height:600px}}@media (width>=1024px){.footer__languages.--visible{max-height:350px}}.footer__languages--dark.--visible{border-top:1px solid #3c4043}`,p=class extends n{constructor(...e){super(...e),this.open=!1,this.darkTheme=`false`,this.languageLabel=`Change Language`,this.chatbotVariant=void 0}static{this.styles=e(f)}connectedCallback(){super.connectedCallback(),this.chatbotVariant!==void 0&&(this.chatbotInstance=new d({variant:this.chatbotVariant}))}disconnectedCallback(){super.disconnectedCallback(),this.chatbotInstance?.dispose(),this.chatbotInstance=void 0}async handleLanguageToggle(){this.open=!this.open,await this.updateComplete,this.open&&setTimeout(()=>{this.scrollIntoView({behavior:`smooth`,block:`end`})},175)}render(){return t`
+      <div class="footer__nav" part="navigation">
+        <slot name="logo"></slot>
+        <slot name="links"></slot>
+
+        <div class="footer__nav__help" part="help-section">
+          <slot name="help"></slot>
+
+          <div class="footer__nav__language__selector" part="language-selector">
+            <div
+              class="${a({"language-selector":!0,"--visible":this.open})}"
+            >
+              <button
+                class="language-selector__toggle"
+                part="language-toggle"
+                role="button"
+                tabindex="0"
+                @click=${this.handleLanguageToggle}
+                aria-expanded=${this.open}
+                aria-controls="languages-container"
+              >
+                <svg
+                  class="language-selector__icon"
+                  part="language-icon"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  height="24px"
+                  viewBox="0 0 24 24"
+                  width="24px"
+                  fill="#5f6368"
+                >
+                  <path d="M0 0h24v24H0z" fill="none" />
+                  <path
+                    d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"
+                  />
+                </svg>
+                <div class="language-selector__label" part="language-label">
+                  <div><slot name="active-language"></slot></div>
+                  <div>${this.languageLabel}</div>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="${a({footer__languages:!0,"footer__languages--dark":this.darkTheme===`true`,"--visible":this.open})}"
+        part="language-list"
+        tabindex="-1"
+        role="region"
+        aria-label="Language List"
+      >
+        <slot name="language"></slot>
+      </div>
+    `}};l([i()],p.prototype,`open`,void 0),l([r({type:String,attribute:`dark-theme`,reflect:!0})],p.prototype,`darkTheme`,void 0),l([r({type:String,attribute:`language-label`})],p.prototype,`languageLabel`,void 0),l([r({type:String,attribute:`chatbot-variant`})],p.prototype,`chatbotVariant`,void 0),p=l([c(`gws-footer-nav-bar`)],p);

@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="pt-br"  style="background-color:#ffffff">
+    <head>
+        <title>Você foi bloqueado | Github.com</title>
+<!--[if !mso]>
+<meta http-equiv="X-UA-Compatible" content="IE=edge"></meta>
+<![endif]-->
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+
+<link rel="preconnect" href="//static.captcha-delivery.com">
+    <script defer src="https://ct.captcha-delivery.com/0c669e8f9a0fdac0.js"></script>
+
+    <link rel="stylesheet" href="//static.captcha-delivery.com/captcha/assets/tpl/6dc485c0c428c35b53577b146dc6f9179f55ef9ad41b327a2a179998839364bf/index.css"/>
+        <link href="https://static.captcha-delivery.com/common/fonts/roboto/font-face.css" rel="stylesheet">
+
+<style>
+    /* General font handling */
+    *, *::before, *::after
+    {
+        font-family : Roboto, Verdana, Arial;
+        font-weight : 400;
+        color       : #000000;
+    }
+        .captcha__contact__submit
+        {
+            background-color : #2DA44E !important;
+        }
+
+        .captcha__contact__submit
+        {
+            color : #FFFFFF !important;
+        }
+
+    
+</style>
+
+    </head>
+    <body class="dd-response-page--captcha" data-dd-response-page="captcha" >
+        <div id="captcha-container" class="captcha" data-dd-captcha-container>
+            <div id="analyticsCaptchaPassed" data-analytics-captcha-passed="false"></div>
+            <div class="captcha__header" data-dd-captcha-header>
+    <div class="captcha__header__container" data-dd-captcha-header-container>
+        <div class="captcha__header__logo-wrapper" data-dd-captcha-header-logo-wrapper>
+                <img src="//static.captcha-delivery.com/captcha/assets/set/6d7a4fd26da8b02b26b18f48bc8abfda03365f81/logo.png?update_cache=2260235069758960872" class="captcha__header__logo"
+                        alt="GitHub Logo"
+                 data-dd-captcha-header-logo />
+        </div>
+    </div>
+</div>
+
+            <div class="captcha__human"  style="padding: 0;"  data-dd-captcha-human>
+    <div class="captcha__human__container" data-dd-captcha-human-container
+    
+    >
+        <p class="captcha__human__title" data-dd-captcha-human-title>
+            Queremos ter certeza de que é realmente com você que estamos conversando e não com um robô.
+        </p>
+        <p class="captcha__human__not_accessible_text visually-hidden" tabindex="0" data-dd-captcha-not-accessible >Essa verificação visual pode não estar disponível para você. Use a verificação por áudio: clique em reproduzir para ouvir 6 dígitos, aguarde o término do áudio e, em seguida, prossiga usando o controle que você normalmente usa para navegar (por exemplo, a tecla Tab no teclado). Você deverá inserir o código um dígito por vez, cada dígito em seu próprio campo.</p>
+        <div class="captcha__human__captcha-container" data-dd-captcha-human-captcha-container>
+        </div>
+    </div>
+</div>
+
+                <div id="ddv1-captcha-container" class="captcha__ddv1" data-dd-ddv1-captcha-container>
+
+                </div>
+            <div class="captcha__robot" data-dd-captcha-robot>
+    <div class="captcha__robot__container" data-dd-captcha-robot-container>
+        <div class="captcha__robot__warning" data-dd-captcha-robot-warning>
+            <p class="captcha__robot__warning__why">Por que essa verificação é necessária? Algo sobre o comportamento do seu navegador chamou nossa atenção.</p><p class="captcha__robot__warning__explain">Existem várias explicações possíveis para isso:</p> <ul> <li>Você está navegando e clicando a uma velocidade muito mais rápida do que se espera de um ser humano.</li> <li>Algo está impedindo que o JavaScript funcione no seu computador.</li> <li>Há um robô na mesma rede (IP 138.219.209.75)  que você.</li> </ul>
+        </div>
+        <div class="captcha__robot__contact_support" data-dd-captcha-robot-contact-support>
+            <p class="captcha__robot__contact_support_desc no-margin" data-dd-captcha-robot-contact-support-desc>
+            Está com problemas para acessar o site?
+                <button type="button" id="show-human-auth" class="captcha__contact_support__submit"
+                        aria-expanded="false" aria-controls="human-contact-form-wrapper" data-dd-captcha-contact-support-submit>
+                 Entre em contato com o suporte.
+            </button>
+            </p>
+            <p id="show-human-requestId" class="captcha__robot__contact_support_request_id" data-dd-request-id>ID: 7f1202d3-fe8c-0b74-18c2-529e2d674693</p>
+        </div>
+        <div id="human-contact-form-wrapper" class="captcha__contact_support hidden not-displayed" data-dd-captcha-contact-support>
+    <form id="human-contact-form" class="captcha__contact_form" method="post" data-dd-captcha-contact-form action="/contact-human?initialCid=AHrlqAAAAAMAWTe1nNIwdIgAitvRSw%3D%3D&hash=2CF892E038EE5D8217D27787467ED2&cid=6ttwR4slsMWTc936urH9YCzXycL86RLUjIEOxiPVhxGLzeuEJfBxD906CUNPO5CoY9VJqSmM5g5rALunB0jdpyQKXxAxskA_Tn1SFB9rxFMkV5ctskmTz4mUi0HhUzBC&t=fe">
+        <input data-dd-input-document-referer type="hidden" id="document_referer" class="captcha__contact_form_input" name="document_referer" value=" https://github.com/ ">
+        <input data-dd-input-captcha-hash type="hidden" id="captcha_hash" class="captcha__contact_form_input" name="captcha_hash" value="fQrECIAg0/r2top7YHKeMD2D3vfImc8WBM8X8//7gep9ZiU9k/gl/d0FG+C/PZgxW+kXzApf/gkM5mQIKSHjVIqtONhm8FNeMgrQtD0BPDMFxQMLeFFnXCOHtbx5zEuohaAzYJT5IJnNAdpa5BBEqgDhBDk0f4NXYB9cJddlEiGaNtybH2pKZ+oww1PCV1u2">
+        <input data-dd-input-tpl-version type="hidden" id="tpl_version" class="captcha__contact_form_input" name="tpl_version" value="3">
+        <input data-dd-input-captcha-request-id type="hidden" id="captcha_request_id" class="captcha__contact_form_input" name="captcha_request_id" value="7f1202d3-fe8c-0b74-18c2-529e2d674693">
+        <input data-dd-input-user-env type="hidden" id="user_env" class="captcha__contact_form_input" name="user_env" value="87736b9ddea05706dee1f3e897c92052d85757df05641715866965a75507f0f2a6a0e2dee6ab73439146314383549beb">
+            <input data-dd-input-dm type="hidden" id="dm" class="captcha__contact_form_input" name="dm" value="cd">
+        <fieldset class="captcha_contact__radio-container" data-dd-captcha-contact-radio-container>
+            <legend data-dd-contactLabel class="contact__label">Escolha um motivo (obrigatório).</legend>
+            
+        <div class="captcha__contact__input-container" data-dd-captcha-contact-input-container>
+            <textarea data-dd-captcha-contact-input rows="4" id="human-comment" name="human-comment" class="captcha__contact__input"
+                      placeholder="Comente"
+                      title="Comente "></textarea>
+        </div>
+
+        </fieldset>
+
+        <button id="human-contact-form-submit" type="submit" class="captcha__contact__submit" data-dd-captcha-contact-submit>
+            Enviar
+        </button>
+        <img
+            data-dd-captcha-humanLoader
+            id="human-contact-form-loader"
+            class="captcha__human__loader"
+            src="//static.captcha-delivery.com/captcha/assets/tpl/6dc485c0c428c35b53577b146dc6f9179f55ef9ad41b327a2a179998839364bf/loading_spinner.gif"
+            alt="Carregando..."
+            style="display: none"
+            loading="lazy"
+        >
+    </form>
+    <div data-dd-human-contact-form-submit-success id="human-contact-form-submit-success" class="captcha__contact_support_success" style="display: none" role="status"><p class="no-margin">Sua mensagem foi enviada.</p></div>
+    <div data-dd-human-contact-form-submit-failure id="human-contact-form-submit-failure" class="captcha__contact_support_failure" style="display: none" role="alert"><p class="no-margin">Ocorreu um erro...</p></div>
+</div>
+
+    </div>
+</div>
+
+                <div class="captcha__footer" data-dd-captcha-footer>
+    <div class="captcha__footer__container" data-dd-captcha-footer-container>
+    </div>
+</div>
+
+        </div>
+
+    <script>
+
+        var startTime = Date.now();
+
+var ddm = {
+    cid:  '6ttwR4slsMWTc936urH9YCzXycL86RLUjIEOxiPVhxGLzeuEJfBxD906CUNPO5CoY9VJqSmM5g5rALunB0jdpyQKXxAxskA_Tn1SFB9rxFMkV5ctskmTz4mUi0HhUzBC' ,
+    hash:  '2CF892E038EE5D8217D27787467ED2' ,
+    ua:  'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15' ,
+    s:  '62052' ,
+    noPuzzle: true,
+    sdkMsgFormat:  '' ,
+    userEnv:  '87736b9ddea05706dee1f3e897c92052d85757df05641715866965a75507f0f2a6a0e2dee6ab73439146314383549beb' 
+};
+
+var htmlDecode = function(input) {
+    if (!input) {
+        return '';
+    }
+    var res = new DOMParser().parseFromString(input, 'text/html');
+    return res ? res.documentElement.textContent : input;
+};
+ddm.referer = htmlDecode( 'https://github.com/signup?source=form-home-signup&amp;user_email=lukaamd1%40gmail.com' );
+
+window.captchaCallback = function() {
+    var cid = ddm.cid;
+    var hash = ddm.hash;
+
+    if (window.ga && ga.create) {
+        ga('send', 'event', 'Challenge', 'Access to website', 'JSKey: ' + hash + ' - ClientId: ' + cid);
+    }
+
+
+    var re = new RegExp("datadome=([^;]+)");
+    var value = re.exec(document.cookie);
+    var ccid = (value != null) ? unescape(value[1]) : null;
+
+    var parentFrameUrl = (window.location != window.parent.location) ? document.referrer : document.location.href;
+
+    var url = "/captcha/check?";
+    var getRequest = 'cid=' + encodeURIComponent(cid);
+    getRequest += '&icid=' + encodeURIComponent( 'AHrlqAAAAAMAWTe1nNIwdIgAitvRSw==' );
+    getRequest += '&ccid=' + encodeURIComponent( '' );
+    getRequest += '&userEnv=' + encodeURIComponent(ddm.userEnv);
+    getRequest += '&dm=' + encodeURIComponent( 'cd' );
+
+
+        getRequest += '&ddCaptchaChallenge=' + encodeURIComponent( '976eb261e7ee0e021e2aee6e923d50d7' );
+        if (window.captchaResponse) {
+            getRequest += '&ddCaptchaResponse=' + encodeURIComponent(window.captchaResponse);
+        } else if (window.captchaEncodedPayload) {
+            getRequest += '&ddCaptchaEncodedPayload=' + encodeURIComponent(window.captchaEncodedPayload);
+        }
+        if (window.plv3) {
+            getRequest += '&plv3=' + encodeURIComponent(window.plv3);
+        }
+        getRequest += '&ddCaptchaEnv=' + encodeURIComponent( '6ffc4adef070a64ef23f1db02fa2af9128c59b6d8a77f9e9e6b5b751d8e3a25319ff1f929ed962e044b46835065f3b6fb79ab34c9706cf2aeb5d38f1e764c60509cbd8f388fa791ee17b7e8fa9e3b2c6' );
+        getRequest += '&ddCaptchaAudioChallenge=' + encodeURIComponent( '7a159189a73f63644a2742ff9ac79b60' );
+
+    getRequest += '&hash=' + encodeURIComponent(hash);
+    getRequest += '&ua=' + encodeURIComponent(ddm.ua);
+    getRequest += '&referer=' + encodeURIComponent(ddm.referer);
+    getRequest += '&parent_url=' + encodeURIComponent(parentFrameUrl);
+    getRequest += '&x-forwarded-for=' + encodeURIComponent( '' );
+    getRequest += '&s=' + encodeURIComponent(ddm.s);
+    getRequest += '&ir=' + encodeURIComponent( '' );
+
+    var request = new XMLHttpRequest();
+    request.open(
+        'GET',
+        url + getRequest,
+        true
+    );
+
+    request.setRequestHeader("Content-Type", "application/x-www-form-urlencoded; charset=UTF-8");
+    request.onload = function() {
+        function extractOriginFromUrl(url) {
+            var pathArray = url.split('/');
+            // `pathArray[1]` should be empty string if referer contains protocol. use it!
+            if (pathArray.length >= 3 && pathArray[1] === '') {
+                return pathArray[0] + '//' + pathArray[2];
+            }
+            return '*';
+        }
+
+        if (this.status >= 200 && this.status < 400) {
+            // Track captcha passed
+            var element = document.getElementById('analyticsCaptchaPassed');
+            if (element) {
+                element.setAttribute('data-analytics-captcha-passed', 'true');
+            }
+
+            var cid =  '6ttwR4slsMWTc936urH9YCzXycL86RLUjIEOxiPVhxGLzeuEJfBxD906CUNPO5CoY9VJqSmM5g5rALunB0jdpyQKXxAxskA_Tn1SFB9rxFMkV5ctskmTz4mUi0HhUzBC' ;
+            var cookie = cid;
+
+            var reloadHref = ddm.referer;
+
+            if (window.parent && window.parent.postMessage && this.responseText !== undefined) {
+                var json = JSON.parse(this.responseText);
+                if (json.hasOwnProperty('cookie') && json.cookie !== null) {
+                    cookie = json.cookie;
+                    var origin = '*';
+                    // we can't use `window.parent.location.origin` here because access from another origin to `window.parent.location` raises a DOMException
+                    // except write a new location but it isn't our case.
+                    // get it from refrerer by hand
+                    if (document.referrer) {
+                        origin = extractOriginFromUrl(document.referrer);
+                        if(origin === document.location.origin) {
+                                // In case of XHR's blocked request, after the retry, the origin is lost, we must send
+                                // the message globally.
+                                origin = '*';
+                        }
+                    }
+
+                    window.parent.postMessage(JSON.stringify({'cookie': json.cookie, 'url': reloadHref, 'eventType':'passed', 'responseType': 'captcha'}), origin);
+                }
+            } else {
+                // Fallback reload if postMessage does not exists
+                setTimeout(function () {
+                    window.top.location.href = reloadHref;
+                }, 7000);
+            }
+
+            // to prevent race condition with postMessage that should setup a cookie
+            // adds some sleep for refresh logic
+            setTimeout(function () {
+                if (window.android
+                    && window.android.onCaptchaSuccess) {
+                    window.android.onCaptchaSuccess(cookie);
+                    return;
+                }
+                if (window.webkit
+                    && window.webkit.messageHandlers
+                    && window.webkit.messageHandlers.onCaptchaSuccess
+                    && window.webkit.messageHandlers.onCaptchaSuccess.postMessage) {
+                    window.webkit.messageHandlers.onCaptchaSuccess.postMessage(cookie);
+                    return;
+                }
+                if (ddm.sdkMsgFormat === 'json') {
+                    var message = JSON.stringify({'name': 'onChallengeSolved', 'body': {'cookie': cookie}});
+                    if (window.FlutterWebView && window.FlutterWebView.postMessage) {
+                        window.FlutterWebView.postMessage(message);
+                    } else if (window.ReactNativeWebView && ReactNativeWebView.postMessage) {
+                        window.ReactNativeWebView.postMessage(message);
+                    } else if (window.webkit
+                               && window.webkit.messageHandlers
+                               && window.webkit.messageHandlers.ReactNativeWebView
+                               && window.webkit.messageHandlers.ReactNativeWebView.postMessage) {
+                        window.webkit.messageHandlers.ReactNativeWebView.postMessage(message)
+                    }
+                } else if (window.ReactNativeWebView
+                    && window.ReactNativeWebView.postMessage) {
+                    window.ReactNativeWebView.postMessage(cookie);
+                } else if (window.webkit
+                           && window.webkit.messageHandlers
+                           && window.webkit.messageHandlers.ReactNativeWebView
+                           && window.webkit.messageHandlers.ReactNativeWebView.postMessage) {
+                    window.webkit.messageHandlers.ReactNativeWebView.postMessage(cookie)
+                }
+            }, 500);
+        } else {
+                setTimeout(function () {
+                    var href = window.location.href;
+                    if (href.indexOf('refererHeader=') === -1) {
+                        href += '&refererHeader=' + encodeURIComponent(document.referrer);
+                    }
+                    // Reload compatible with IE 11
+                    window.location = href;
+                }, 2000);
+        }
+    };
+    request.send();
+}
+
+    
+// HELPERS
+// >= IE9
+function documentReady(fn) {
+    if (document.readyState != 'loading'){
+        fn();
+    } else {
+        document.addEventListener('DOMContentLoaded', fn);
+    }
+}
+
+function isIE() {
+    var ua = window.navigator.userAgent;
+    var msie = ua.indexOf('MSIE ');
+    var trident = ua.indexOf('Trident/');
+    if (msie > 0 || trident > 0) {
+        return true;
+    }
+}
+function scrollToY(y) {
+    if (isIE()) {
+        window.scrollTo(0, y);
+    } else {
+        window.scrollTo({
+            top: y,
+            left: 0,
+            behavior: 'smooth'
+        });
+    }
+}
+
+function serializeForm(form) {
+    if (!form || !form.elements) return;
+
+    var serial = [], i, j, first;
+    var add = function (name, value) {
+        serial.push(encodeURIComponent(name) + '=' + encodeURIComponent(value));
+    }
+
+    var elems = form.elements;
+    for (i = 0; i < elems.length; i += 1, first = false) {
+        if (elems[i].name.length > 0) { /* don't include unnamed elements */
+            switch (elems[i].type) {
+                case 'select-one': first = true;
+                case 'select-multiple':
+                    for (j = 0; j < elems[i].options.length; j += 1)
+                        if (elems[i].options[j].selected) {
+                            add(elems[i].name, elems[i].options[j].value);
+                            if (first) break; /* stop searching for select-one */
+                        }
+                    break;
+                case 'checkbox':
+                case 'radio': if (!elems[i].checked) break; /* else continue */
+                default: add(elems[i].name, elems[i].value); break;
+            }
+        }
+    }
+    return serial.join('&');
+}
+
+// POLYFILLS
+if (window.NodeList && !NodeList.prototype.forEach) {
+    NodeList.prototype.forEach = function (callback, thisArg) {
+        thisArg = thisArg || window;
+        for (var i = 0; i < this.length; i++) {
+            callback.call(thisArg, this[i], i, this);
+        }
+    };
+}
+    function submitContactForm(contactFormId, event) {
+
+    var contactFormEl = document.getElementById(contactFormId),
+        formSubmitEl = document.getElementById(contactFormId + '-submit'),
+        formFailureEl = document.getElementById(contactFormId + '-submit-failure'),
+        formSuccessEl = document.getElementById(contactFormId + '-submit-success'),
+        formLoaderEl = document.getElementById(contactFormId + '-loader');
+    event.preventDefault();
+
+    formSubmitEl.style.display = 'none';
+    formFailureEl.style.display = 'none';
+    formSuccessEl.style.display = 'none';
+    formLoaderEl.style.display = '';
+
+    var request = new XMLHttpRequest();
+    request.open(
+        contactFormEl.getAttribute('method'),
+        contactFormEl.getAttribute('action'),
+        true
+    );
+    request.setRequestHeader(
+        "Content-Type",
+        "application/x-www-form-urlencoded; charset=UTF-8"
+    );
+    request.onload = function() {
+        if (this.status >= 200 && this.status < 400) {
+            formSuccessEl.style.display = '';
+            formLoaderEl.style.display = 'none';
+            contactFormEl.style.display = 'none';
+        } else {
+            formSubmitEl.style.display = '';
+            formFailureEl.style.display = '';
+            formLoaderEl.style.display = 'none';
+        }
+    };
+    request.onerror = function() {
+        formSubmitEl.style.display = '';
+        formFailureEl.style.display = '';
+        formLoaderEl.style.display = 'none';
+    };
+
+
+    request.send(serializeForm(contactFormEl));
+}
+
+function showForm(formWrapperId) {
+    var contactLink = document.getElementById('show-human-auth');
+    var formWrapperEl = document.getElementById(formWrapperId);
+    // IE10+
+    if (formWrapperEl.classList.contains('not-displayed')) {
+        formWrapperEl.classList.toggle('not-displayed');
+        formWrapperEl.classList.toggle('hidden');
+        var rect = formWrapperEl.getBoundingClientRect();
+        scrollToY(document.body.scrollTop + rect.top);
+        if (contactLink) {
+            contactLink.setAttribute('aria-expanded', 'true');
+        }
+    } else {
+        formWrapperEl.classList.toggle('not-displayed');
+        formWrapperEl.classList.toggle('hidden');
+        if (contactLink) {
+            contactLink.setAttribute('aria-expanded', 'false');
+        }
+    }
+
+}
+
+documentReady(function () {
+
+    // The customer body scripts run before this script and can remove elements of the page.
+    // Attach the submit handler first: without it, the browser posts the form and shows a blank page.
+    var contactForm = document.getElementById('human-contact-form');
+    if (contactForm) {
+        contactForm.addEventListener('submit', function (e) {
+            submitContactForm('human-contact-form', e);
+        });
+    }
+
+    var contactLink = document.getElementById('show-human-auth');
+    if (contactLink) {
+        contactLink.addEventListener('click', function () {
+            showForm('human-contact-form-wrapper');
+        });
+    }
+
+    // >= IE8 querySelectorAll
+
+    var contactSupportComment = 'Comente';
+    var contactSupportCommentMandatory = 'Comentário (obrigatório)';
+    var humanCommentEl = document.getElementById('human-comment');
+    var problemReasons = document.querySelectorAll('input[type=radio][name=human-reason]');
+    problemReasons.forEach(function(problemReason) {
+        problemReason.addEventListener('change', function() {
+            if (problemReason.value == 'other') {
+                humanCommentEl.setAttribute('required', '');
+                humanCommentEl.setAttribute('placeholder', contactSupportCommentMandatory);
+                humanCommentEl.setAttribute('title', contactSupportCommentMandatory);
+            } else {
+                humanCommentEl.removeAttribute('required');
+                humanCommentEl.setAttribute('placeholder', contactSupportComment);
+                humanCommentEl.setAttribute('title', contactSupportComment);
+            }
+        });
+    });
+});
+
+        var captcha;
+document.addEventListener("DOMContentLoaded", function() {
+    captcha = sliderCaptcha({
+    id: 'ddv1-captcha-container',
+    audioId: 'captcha__audio',
+    repeatIcon: 'fa fa-redo',
+    captchaChallengeSeed: '976eb261e7ee0e021e2aee6e923d50d7',
+    captchaChallengePath: 'https://dd.prod.captcha-delivery.com/image/2026-12-25/976eb261e7ee0e021e2aee6e923d50d7.jpg',
+    captchaAudioChallenge: '7a159189a73f63644a2742ff9ac79b60',
+    captchaAudioChallengePath: 'https://dd.prod.captcha-delivery.com/audio/2026-12-25/pt/7a159189a73f63644a2742ff9ac79b60.wav',
+    offlinePixelPath: 'https://static.captcha-delivery.com/captcha/assets/pixel.png',
+    width: 280,
+    height: 155,
+    sliderL: 42,
+    sliderR: 9,
+    offset: 5,
+    maxLoadCount: 3,
+    rt: 15,
+    imagePath: "/images-encoded",
+    labels: {
+        title: 'Complete o CAPTCHA.',
+        puzzleLoading: 'Carregando...',
+        puzzleIntro: 'Deslize para a direita para completar o enigma.',
+        puzzleFailure: 'A posição do controle deslizante não está correta.',
+        puzzleSuccess: 'Enigma resolvido em ## segundos.',
+        puzzleRetry: 'Tentar novamente',
+        puzzleRetryHidden: 'Tente novamente a verificação',
+        audioIntro: 'Por favor, digite os números que você ouvir.',
+        audioPlay: 'Ouça os números para escrever',
+        audioVerify: 'Verificar',
+        audioFailure: 'Resposta incorreta.',
+        audioSuccess: 'Desafio de áudio resolvido.',
+        switchToPuzzle: 'Mudar para a verificação visual',
+        switchToAudio: 'Mudar para a verificação de áudio',
+        reload: 'Recarregue a verificação',
+        offline: 'Sem acesso à Internet',
+        audioCaptchaInputLabelOne: 'Entrada 1 de 6',
+        audioCaptchaInputLabelTwo: 'Entrada 2 de 6',
+        audioCaptchaInputLabelThree: 'Entrada 3 de 6',
+        audioCaptchaInputLabelFour: 'Entrada 4 de 6',
+        audioCaptchaInputLabelFive: 'Entrada 5 de 6',
+        audioCaptchaInputLabelSix: 'Entrada 6 de 6',
+        sliderIntro: 'Deslize para a direita para proteger seu acesso',
+        sliderFailure: 'Mova o controle deslizante totalmente para a direita'
+    }
+});
+
+});
+
+
+    document.addEventListener("DOMContentLoaded", function() {
+            var responseType = 'captcha';
+        if (window.parent && window.parent.postMessage){
+            window.parent.postMessage(JSON.stringify({eventType:'load', 'responseType': responseType, 'responseUrl': window.location.href}), '*');
+        }
+    });
+
+</script>
+
+
+    </body>
+</html>

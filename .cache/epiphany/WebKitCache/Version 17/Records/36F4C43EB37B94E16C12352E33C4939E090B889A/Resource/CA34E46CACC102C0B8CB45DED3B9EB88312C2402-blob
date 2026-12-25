@@ -1,0 +1,90 @@
+performance.mark("js-parse-end:96267-69d669bff5a7a723.js");
+export const __rspack_esm_ids=[96267];export const __webpack_modules__={642150(e,t,r){r.d(t,{W:()=>_,Z:()=>A,F:()=>I,y:()=>k});var n=r(71178),i=r(124282),a=r(591417),s=r(52551),o=r(609676),c=r(294590),l=r(867486),d=r(768996),u=r(585460),p=r(588268),m=r(125644),v=r(173865),f=r(660827),h=r(596646),y=r(263510),b=r(540579),w=r(506023),g=r(677681),x=r(351649),j=r(407516),E=r(95875);let S=`(() => {
+  const runner = document.currentScript;
+  const classicTypes = new Set([
+    '', 'application/ecmascript', 'application/javascript', 'application/x-ecmascript', 'application/x-javascript',
+    'text/ecmascript', 'text/javascript', 'text/javascript1.0', 'text/javascript1.1', 'text/javascript1.2',
+    'text/javascript1.3', 'text/javascript1.4', 'text/javascript1.5', 'text/jscript', 'text/livescript',
+    'text/x-ecmascript', 'text/x-javascript'
+  ]);
+  const kindOf = script => {
+    let type = script.getAttribute('type');
+    if (type === null) {
+      const language = script.getAttribute('language');
+      type = language ? 'text/' + language : '';
+    }
+    type = type.trim().toLowerCase();
+    if (classicTypes.has(type)) return script.hasAttribute('nomodule') ? null : 'classic';
+    return type === 'module' ? 'module' : null;
+  };
+  const scripts = Array.from(document.body.getElementsByTagName('script')).filter(
+    script => script !== runner && script instanceof HTMLScriptElement && kindOf(script) !== null
+  );
+  if (scripts.length === 0) return;
+  let readyState = 'loading';
+  Object.defineProperty(document, 'readyState', {configurable: true, get: () => readyState});
+  const advance = state => {
+    readyState = state;
+    document.dispatchEvent(new Event('readystatechange'));
+  };
+  const hold = event => {
+    if (event.target === document) event.stopImmediatePropagation();
+  };
+  // Registered before any page script, so a page's own capturing listener can't see Viewscreen's event first.
+  window.addEventListener('DOMContentLoaded', hold, true);
+  let ran = false;
+  let modules = false;
+  for (const inert of scripts) {
+    if (!inert.isConnected) continue;
+    if (inert.hasAttribute('src')) {
+      console.warn('HTML preview: external scripts are blocked, so this script did not run:', inert.getAttribute('src'));
+      continue;
+    }
+    const script = document.createElement('script');
+    for (const attribute of Array.from(inert.attributes)) script.setAttribute(attribute.name, attribute.value);
+    script.text = inert.text;
+    inert.replaceWith(script);
+    ran = true;
+    if (kindOf(script) === 'module') modules = true;
+  }
+  if (!ran) {
+    window.removeEventListener('DOMContentLoaded', hold, true);
+    delete document.readyState;
+    return;
+  }
+  advance('interactive');
+  let ready = null;
+  const finish = () => {
+    ready?.remove();
+    window.removeEventListener('DOMContentLoaded', hold, true);
+    document.dispatchEvent(new Event('DOMContentLoaded', {bubbles: true}));
+    setTimeout(() => {
+      delete document.readyState;
+      document.dispatchEvent(new Event('readystatechange'));
+      window.dispatchEvent(new Event('load'));
+    }, 0);
+  };
+  if (!modules) {
+    setTimeout(finish, 0);
+    return;
+  }
+  const key = Symbol.for('html-preview-ready');
+  Object.defineProperty(window, key, {configurable: true, value: finish});
+  ready = document.createElement('script');
+  ready.type = 'module';
+  ready.text = "const finish = window[Symbol.for('html-preview-ready')]; " +
+    "delete window[Symbol.for('html-preview-ready')]; finish();";
+  document.body.appendChild(ready);
+})();`,_="Previewing runs this code, which may send its contents to external sites.",N="html-source-preview:escape",R=`(() => {
+  if (document.documentElement.hasAttribute('data-html-source-preview-escape-listener')) return;
+  document.documentElement.setAttribute('data-html-source-preview-escape-listener', '');
+  window.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    setTimeout(() => {
+      if (!event.defaultPrevented) parent.postMessage('${N}', '*');
+    }, 0);
+  });
+})();`,L=e=>"boolean"==typeof e;function k(e,t){let r,n,a,s=(0,i.c)(6);s[0]===Symbol.for("react.memo_cache_sentinel")?(r={validator:L},s[0]=r):r=s[0];let[c,l]=o.M(`${e}:default-to-preview:${t??""}`,!1,r),d=!!t&&c;return s[1]!==l?(n=e=>l(e,{flush:!0}),s[1]=l,s[2]=n):n=s[2],s[3]!==d||s[4]!==n?(a={defaultToPreview:d,setDefaultToPreview:n},s[3]=d,s[4]=n,s[5]=a):a=s[5],a}function I(e){return!!e&&a.G("viewscreen_sandbox")}function A({source:e,title:t,viewscreenUrl:r,preferenceKey:i,userId:a,previewActive:M,onPreviewActiveChange:O,previewKey:T,runInlineScripts:C=!1,expandable:P=!0,fullBleed:D=!1,autoHeight:B=!1,bordered:H=!0,controlsContainer:$,showSettings:F=!0,onDefaultToPreviewChange:z,inert:G=!1,expandButtonContainer:U,viewLabel:W,settingsDescription:X,sourceContent:Z,actions:q,viewControl:K,notice:V,firstRunPrompt:J}){let Y=I(r),{defaultToPreview:Q,setDefaultToPreview:ee}=k(i,a),et=(0,x.useRef)(null),er=(0,x.useMemo)(()=>({get current(){let e=et.current;return e?.querySelector('button[aria-pressed="true"]')??e?.querySelector("button")??null}}),[]),[en,ei]=o.M(`${i}:preview-settings-discovered:${a??""}`,!1,{validator:L}),[ea,es]=(0,x.useState)(!1),[eo,ec]=(0,x.useState)(!1),[el,ed]=(0,x.useState)({previewKey:T,source:e,revision:0});(el.previewKey!==T||el.source!==e)&&(ec(!1),ed({previewKey:T,source:e,revision:el.revision+1}));let eu=Y&&M,ep=P&&eu&&eo,em=(0,x.useRef)(null),ev=(0,x.useId)(),ef=(0,x.useRef)(null),eh=(0,x.useId)(),ey=(0,x.useId)(),eb=(0,x.useId)(),ew=(0,x.useId)(),eg=(0,x.useId)(),ex=(0,x.useMemo)(()=>({portalContainerName:eg}),[eg]),ej=(0,x.useRef)(null),eE=(0,x.useCallback)(()=>ec(!1),[]),eS=(0,x.useCallback)(e=>{if(!e||!ep)return;let t=t=>{"null"===t.origin&&t.source===e.querySelector("iframe")?.contentWindow&&t.data===N&&eE()};return window.addEventListener("message",t),()=>window.removeEventListener("message",t)},[eE,ep]),e_=[C&&S,ep&&R].filter(Boolean).join(`
+`)||void 0,eN=P&&Y;(0,x.useLayoutEffect)(()=>{if(!eN)return;let e=document.createElement("div");return e.className=E.i,document.body.appendChild(e),m.c(e,eg),()=>{e.remove(),m.c(document.body,eg)}},[eg,eN]),(0,x.useLayoutEffect)(()=>{eu&&ej.current?.parentElement?.scrollTo(0,0)},[eu]);let eR=Y?(0,n.jsxs)(n.Fragment,{children:[(0,n.jsx)("span",{id:ew,className:"sr-only",children:"If keyboard focus becomes trapped, use your browser's focus-navigation shortcut (usually F6) to leave the preview."}),(0,n.jsx)("div",{ref:eS,className:E.d,children:(0,n.jsx)(s.d,{content:e,restrictPermissions:!0,autoHeight:B&&!ep,title:`HTML preview: ${t}`,"aria-describedby":ew,viewscreenUrl:r,inlineScripts:e_},el.revision)})]}):null,eL=eu&&P?(0,n.jsx)(v.K,{ref:e=>{em.current=e??document.getElementById(ev)},icon:c.ScreenFullIcon,variant:"invisible",size:void 0===U?"small":"medium","aria-label":"Expand HTML preview","aria-haspopup":"dialog","data-telemetry-action":"shared.html_preview.expand",onClick:()=>{es(!1),ec(!0)}}):null,ek=(0,n.jsxs)("div",{className:void 0===$?E.H:E.c,inert:G||void 0,children:[Y?(0,n.jsxs)(n.Fragment,{children:[!1!==K&&(0,n.jsx)("span",{ref:et,className:E.E,children:K??(0,n.jsxs)(f.I,{"aria-label":W,size:void 0===$?"medium":"small",onChange:e=>{O(1===e),1===e&&F&&a&&!J&&!en&&(ei(!0,{flush:!0}),es(!0))},children:[(0,n.jsx)(f.I.IconButton,{id:ev,"aria-label":"Source","data-telemetry-action":"shared.html_preview.select_source",icon:l.CodeIcon,selected:!eu}),(0,n.jsx)(f.I.IconButton,{"aria-label":"Preview","data-telemetry-action":"shared.html_preview.select_preview",description:_,icon:d.EyeIcon,selected:eu})]})}),J&&!1!==J.open&&a&&(0,n.jsx)(h.T,{open:!0,onClose:J.onDismiss,renderAnchor:null,anchorRef:J.anchorRef??et,align:"end",width:"auto",preventOverflow:!1,focusZoneSettings:{disabled:!0},cssAnchorPositioningSettings:{disable:!0},overlayProps:{role:"dialog","aria-label":J.label,returnFocusRef:J.anchorRef??er},children:J.content}),(0,n.jsx)("span",{id:eb,className:void 0===$?E.N:"sr-only",children:_})]}):(0,n.jsxs)("span",{className:E.$,children:[(0,n.jsx)(u.EyeClosedIcon,{}),(0,n.jsx)("span",{children:"Preview unavailable"})]}),q,void 0===U&&eL,F&&Y&&a&&(0,n.jsxs)(n.Fragment,{children:[(0,n.jsx)(v.K,{ref:ef,icon:p.GearIcon,variant:"invisible",size:"small","aria-label":"HTML preview settings","aria-haspopup":"dialog","aria-expanded":ea,onClick:()=>es(e=>!e),"data-telemetry-action":"shared.html_preview.open_settings"}),ea&&(0,n.jsx)(h.T,{open:!0,onClose:()=>es(!1),renderAnchor:null,anchorRef:ef,align:"end",width:"small",preventOverflow:!1,focusZoneSettings:{disabled:!0},cssAnchorPositioningSettings:{disable:!0},overlayProps:{role:"dialog","aria-label":"HTML preview settings"},children:(0,n.jsxs)("div",{className:E.M,children:[(0,n.jsxs)("div",{className:E.S,children:[(0,n.jsx)("span",{id:eh,children:"Show preview by default"}),(0,n.jsx)(y.A,{className:E.l,size:"small",checked:Q,onChange:z??ee,"data-telemetry-action":"shared.html_preview.toggle_default","aria-labelledby":eh,"aria-describedby":`${ey} ${eb}`})]}),(0,n.jsx)("p",{id:ey,className:E.V,children:X})]})})]})]});return(0,n.jsxs)("div",{ref:ej,inert:G||void 0,className:g.$(E.m,eu&&E.w,eu&&B&&!ep&&E.U,!H&&E.x,D&&E.b),children:[void 0!==$&&(!1!==K||q)?$&&(0,j.createPortal)(ek,$):ek,V,U&&eL&&(0,j.createPortal)(eL,U),eu?ep?(0,n.jsx)(b.E,{value:ex,children:(0,n.jsx)(w.l,{title:`HTML preview: ${t}`,width:"calc(100vw - var(--base-size-64))",className:E.B,position:{narrow:"fullscreen",regular:"center"},returnFocusRef:em,onClose:eE,children:(0,n.jsx)(w.l.Body,{className:E.y,children:eR})})}):eR:Z??(0,n.jsx)("pre",{className:E.k,role:D?"region":void 0,"aria-label":D?"HTML source":void 0,tabIndex:D?0:void 0,children:e})]})}A.displayName="HtmlSourcePreview"},52551(e,t,r){r.d(t,{d:()=>g});var n=r(71178),i=r(124282),a=r(351649);let s="ERROR",o="LOADING",c="READY";function l(e,t){let r=e.payload?.height;"number"==typeof r&&Number.isFinite(r)&&r>0&&t(Math.min(r,2e4))}function d(e,t,r){e&&e.postMessage&&e.postMessage(JSON.stringify(t),r)}var u=r(522440),p=r(591417),m=r(356522),v=r(727810),f=r(451125),h=r(9653);function y(e){let t,r=(0,i.c)(4),{error:a}=e;if(r[0]!==a){let e,i,s=a?.split(`
+`)??[];r[2]===Symbol.for("react.memo_cache_sentinel")?(e=(0,n.jsx)("span",{className:h.i,children:(0,n.jsx)(f.StopIcon,{size:24})}),i=(0,n.jsx)("h2",{className:h.G,children:"HTML rendering failed"}),r[2]=e,r[3]=i):(e=r[2],i=r[3]),t=(0,n.jsxs)("div",{className:h.z,children:[e,i,s.length>0?(0,n.jsx)("p",{children:s.map(b)}):(0,n.jsx)("p",{children:"Refresh the page or check the HTML"})]}),r[0]=a,r[1]=t}else t=r[1];return t}function b(e){return(0,n.jsxs)(n.Fragment,{children:[e,(0,n.jsx)("br",{})]},`error-line-${e}}`)}y.displayName="ErrorMessage";let w=/^[a-z_]{1,32}$/;function g(e){let t,r,f,h,b,g,x,j,E,S,_,N,R,L=(0,i.c)(36),{content:k,inlineScripts:I,inlineStyles:A,headScripts:M,bodyScripts:O,styles:T,viewscreenUrl:C,title:P,"aria-describedby":D,restrictPermissions:B,autoHeight:H,surface:$}=e,F=void 0===P?"Preview page for the user provided code":P,z=void 0!==B&&B;L[0]===Symbol.for("react.memo_cache_sentinel")?(t=p.G("viewscreen_sandbox"),L[0]=t):t=L[0];let G=t;if(L[1]!==z||L[2]!==C)f=new URL(`view/${z?"embedded_html":"sandbox"}?url=client://sandbox`,C).toString(),r=new URL(f,u.f.origin),L[1]=z,L[2]=C,L[3]=r,L[4]=f;else r=L[3],f=L[4];let U=r.origin,W=(0,a.useRef)(null),X=(0,a.useRef)(null);L[5]!==O||L[6]!==k||L[7]!==M||L[8]!==I||L[9]!==A||L[10]!==T?(h={content:k,headScripts:M,bodyScripts:O,inlineScripts:I,inlineStyles:A,styles:T},L[5]=O,L[6]=k,L[7]=M,L[8]=I,L[9]=A,L[10]=T,L[11]=h):h=L[11];let{renderState:Z,errorMessage:q,height:K}=function(e,t,r,n,u){let p,m,v,f,h,y,b=(0,i.c)(19),w=void 0!==u&&u,[g,x]=(0,a.useState)(o),[j,E]=(0,a.useState)(),[S,_]=(0,a.useState)(),N=w?"null":n,R=w?"*":n;b[0]!==t||b[1]!==N||b[2]!==e||b[3]!==R?(p=r=>(function(e,t,r,n,i,a,u,p){let m=n.current?.contentWindow;if(e.origin!==t||e.source!==m)return;let v=function(e){var t;let r=e.data;if(!r)return null;if("string"==typeof r)try{r=JSON.parse(r)}catch{return null}return"object"==typeof(t=r)&&t&&"render"===t.type&&"string"==typeof t.body&&"object"==typeof t.payload?r:null}(e);if(v)switch(v.body){case"hello":d(m,{type:"render:cmd",body:{cmd:"ack",ack:!0}},r),d(m,{type:"render:cmd",body:{cmd:"branding",branding:!1}},r);break;case"error":case"error:fatal":case"error:invalid":u(s),v.payload?.error&&a(v.payload.error);break;case"loading":u(o);break;case"loaded":if(!n.current||!i.current)return;l(v,p),u("LOADED");break;case"resize":if(!n.current||!i.current)return;l(v,p);break;case"ready":if(!n.current||!i.current)return;u(c)}})(r,N,R,e,t,E,x,_),b[0]=t,b[1]=N,b[2]=e,b[3]=R,b[4]=p):p=b[4];let L=p;return b[5]!==L?(m=()=>(window.addEventListener("message",L),()=>window.removeEventListener("message",L)),v=[L],b[5]=L,b[6]=m,b[7]=v):(m=b[6],v=b[7]),(0,a.useEffect)(m,v),b[8]!==t||b[9]!==e||b[10]!==r||b[11]!==g||b[12]!==R?(f=()=>{if(g===c&&e.current&&t.current){var n;let i;n=e.current,t.current,i={type:"render:cmd",body:{cmd:"sandbox:data","sandbox:data":{...r}}},d(n.contentWindow,i,R)}},h=[t,e,r,g,R],b[8]=t,b[9]=e,b[10]=r,b[11]=g,b[12]=R,b[13]=f,b[14]=h):(f=b[13],h=b[14]),(0,a.useEffect)(f,h),b[15]!==j||b[16]!==S||b[17]!==g?(y={renderState:g,errorMessage:j,height:S},b[15]=j,b[16]=S,b[17]=g,b[18]=y):y=b[18],y}(W,X,h,U,z),V=(0,a.useRef)(!1);L[12]===Symbol.for("react.memo_cache_sentinel")?(b=new Set,L[12]=b):b=L[12];let J=(0,a.useRef)(b);L[13]!==O||L[14]!==M||L[15]!==U||L[16]!==T?(g=()=>{if(G)for(let e of(V.current||(V.current=!0,m.B("sandbox_view.activate",{target:"SANDBOX_INITIALIZED",enabled:G})),[...M||[],...O||[],...T||[]])){let t;try{t=new URL(e,U).origin}catch{continue}J.current.has(t)||(J.current.add(t),m.B("sandbox_view.activate",{target:"SANDBOX_RESOURCE_ORIGIN",origin:t}))}},x=[O,M,U,G,T],L[13]=O,L[14]=M,L[15]=U,L[16]=T,L[17]=g,L[18]=x):(g=L[17],x=L[18]),(0,a.useEffect)(g,x),L[19]===Symbol.for("react.memo_cache_sentinel")?(j=new Set,L[19]=j):j=L[19];let Y=(0,a.useRef)(j);if(L[20]!==Z||L[21]!==$?(E=()=>{let e=Z===c?"SANDBOX_RENDER_READY":Z===s?"SANDBOX_RENDER_ERROR":void 0;if(!(!e||Y.current.has(e))){Y.current.add(e);try{m.B("sandbox_view.activate",{target:e,surface:$&&w.test($)?$:void 0},{privacy:"content_free"})}catch{console.error("Sandbox render telemetry delivery failed")}}},S=[Z,$],L[20]=Z,L[21]=$,L[22]=E,L[23]=S):(E=L[22],S=L[23]),(0,a.useEffect)(E,S),!G)return null;let Q=Z===s?void 0:"var(--sandbox-view-pending-height, 100%)",ee=void 0!==H&&H?K??Q:void 0;return L[24]!==ee?(_={height:ee},L[24]=ee,L[25]=_):_=L[25],L[26]!==D||L[27]!==q||L[28]!==Z||L[29]!==z||L[30]!==F||L[31]!==f?(N=Z===s?(0,n.jsx)(y,{error:q}):(0,n.jsx)("iframe",{ref:W,className:v.p,sandbox:z?"allow-scripts":"allow-scripts allow-same-origin",allow:z?"accelerometer 'none'; autoplay 'none'; camera 'none'; clipboard-read 'none'; clipboard-write 'none'; display-capture 'none'; encrypted-media 'none'; fullscreen 'none'; geolocation 'none'; gyroscope 'none'; magnetometer 'none'; microphone 'none'; midi 'none'; payment 'none'; picture-in-picture 'none'; publickey-credentials-get 'none'; screen-wake-lock 'none'; usb 'none'; web-share 'none'; xr-spatial-tracking 'none'":void 0,referrerPolicy:"origin",title:F,"aria-describedby":D,src:f}),L[26]=D,L[27]=q,L[28]=Z,L[29]=z,L[30]=F,L[31]=f,L[32]=N):N=L[32],L[33]!==_||L[34]!==N?(R=(0,n.jsx)("div",{ref:X,className:v.k,style:_,children:N}),L[33]=_,L[34]=N,L[35]=R):R=L[35],R}g.displayName="SandboxView"}};
+//# sourceMappingURL=96267-69d669bff5a7a723.js.map

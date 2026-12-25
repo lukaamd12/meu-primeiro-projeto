@@ -1,0 +1,44 @@
+import{a as e}from"../chunks/B1EIpwo-.min.js";import{n as t,o as n,t as r}from"../chunks/Do0Gd49H.min.js";import{n as i,t as a}from"../chunks/Cvxr6iUJ.min.js";import{t as o}from"../chunks/DTscAdZo.min.js";import{t as s}from"../chunks/D-iCnBvz.min.js";import{t as c}from"../chunks/DoF6ALY1.min.js";import{t as l}from"../chunks/DCwoZVnS.min.js";import{t as u}from"../chunks/DKk6iqlV.min.js";import{i as d,t as f}from"../chunks/B2MLm1xz.min.js";import{t as p}from"../chunks/B3KLIx2E.min.js";var m=`:host,:host .video{width:100%;display:block}:host .controls{position:relative}:host .controls__toggle{background-image:conic-gradient(#1a73e8 var(--gws-video-progress,0%), var(--gws-video-progress,0%), #f1f3f4);cursor:pointer;border-radius:50%;justify-content:center;align-items:center;width:40px;height:40px;margin-top:8px;margin-bottom:6px;display:flex;position:absolute;top:-20px;right:0}:host .controls__toggle:before{content:"";background:#fff;border-radius:50%;width:34px;height:34px;display:block;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}:host .controls__button{cursor:pointer;background:0 0;border:none;border-radius:50%;outline:0 solid #0000;width:39px;height:39px;margin:0;padding:0;transition:outline .15s;position:relative}:host .controls__button-asset{justify-content:center;align-items:center;display:flex}:host .controls__button:focus-visible{outline:3px solid #1a73e8}:host .controls svg{fill:#1a73e8;width:22px}:host .controls__play{display:none}:host([play-button]){height:100%;position:relative}:host([play-button]) .video{object-fit:cover;height:100%}.playButton{appearance:none;cursor:pointer;z-index:1;background:0 0;border:0;justify-content:center;align-items:center;padding:0;display:flex;position:absolute;inset:0}.playButton:focus-visible{outline-offset:-6px;outline:3px solid #1a73e8}.playButton svg{position:relative}.playButtonPoster{object-fit:cover;width:100%;height:100%;position:absolute;inset:0}.glass svg{width:56px;height:56px}@media (width>=600px){.glass svg{width:88px;height:88px}}`,h=class extends r{static{this.styles=e(m)}get hasNativeControls(){return this.controlsType===`native`||!!this.playButton&&this.overlayDismissed}get currentTime(){return this.video?.currentTime??0}set currentTime(e){this.video&&(this.video.currentTime=e)}constructor(){super(),this.controlsPosition=`staggered`,this.controlsType=`circle`,this.autoplayEvent=`inview`,this.beginAutoplay=!1,this.isPlaying=!1,this.isSeeking=!1,this.loop=!1,this.unmuted=!1,this.overlayDismissed=!1,this.hasControls=!0,this.hasPlayed=!1,this.accessibilityLimit=5,this.start=null,this.tracking=!1,this.trackingMilestones=[25,50,75,100],this.milestoneFlags=new Map,this.rafTimestamp=null,this.rafTimer=null,this.boundUpdateProgress=this.updateProgress.bind(this)}firstUpdated(){switch(this.tracking=this.controlsType===`scrub-bar`,this.tracking&&(this.milestoneFlags=new Map(this.trackingMilestones.map(e=>[e,!1]))),this.autoplayEvent){case`inview`:this.inviewObserver=new IntersectionObserver(e=>{e.forEach(e=>{e.isIntersecting?this.handleInview():this.handleOutOfView()})},{threshold:.5}),this.inviewObserver.observe(this);break;case`onload`:this.isConnected&&(this.beginAutoplay=!0,this.play());break;case`none`:this.beginAutoplay=!1;break;default:this.beginAutoplay=!0}}disconnectedCallback(){super.disconnectedCallback(),this.inviewObserver?.disconnect(),this.cancelTimer(),this.pause(),this.isPlaying=!1}handleVideoReady(){this.hasControls=this.accessibilityLimit<=this.video.duration}handlePlay(){this.tracking&&!this.isSeeking&&this.sendTrackingPayload(`play`),this.hasPlayed=!0,this.isPlaying=!0,this.initTimer(),this.isSeeking&&=!1}handlePause(){this.tracking&&!this.isSeeking&&this.sendTrackingPayload(`pause`),this.isPlaying=!1,this.cancelTimer()}handleClick(){this.hasNativeControls||(this.video&&this.isPlaying?this.pause():this.play())}async handlePlayButtonClick(){this.overlayDismissed=!0,this.play(),await this.updateComplete,this.video?.focus({preventScroll:!0})}async handleEnded(){this.playButton&&(this.overlayDismissed=!1,this.video.currentTime=0,await this.updateComplete,this.renderRoot.querySelector(`.playButton`)?.focus({preventScroll:!0}))}seek(e){this.video&&(this.video.currentTime=e/100*this.video.duration)}play(){this.load(),this.video&&this.video.play()?.catch(e=>{this.isConnected&&e?.name===`NotAllowedError`&&this.video&&!this.video.muted&&(this.video.muted=!0,this.video.play()?.catch(()=>{}))})}load(){this.loadVideoSrcAttr()}pause(){this.video&&this.video.pause()}handleScrubStart(){this.isSeeking=!0,this.pause()}handleScrubEnd(){this.play(),this.tracking&&this.sendTrackingPayload(`scrub`)}initTimer(){this.hasControls&&!this.rafTimer&&(this.rafTimer=window.requestAnimationFrame(this.boundUpdateProgress))}cancelTimer(){this.rafTimer!==null&&(window.cancelAnimationFrame(this.rafTimer),this.rafTimer=null)}updateProgress(e){if(this.isPlaying&&this.video){if(this.rafTimestamp||=e,this.tracking){let e=this.video.currentTime/this.video.duration*100;this.trackingMilestones.forEach(t=>{Math.ceil(e)>=t&&!this.milestoneFlags.get(t)&&(t===100?this.sendTrackingPayload(`complete`):this.sendTrackingPayload(`${t}% milestone`),this.milestoneFlags.set(t,!0))})}this.controlsElem?.updateProgress(this.video.currentTime,this.video.duration),this.rafTimer=window.requestAnimationFrame(this.boundUpdateProgress)}}loadVideoSrcAttr(){if(!this.source||this.source.hasAttribute(`src`))return;let e=this.source.getAttribute(`data-src`);e&&(this.source.setAttribute(`src`,e),this.video.load())}handleInview(){this.beginAutoplay=!0,this.play()}handleOutOfView(){this.pause(),this.video.currentTime=0}sendTrackingPayload(e){d({event:`trackEvent`,eventCategory:`${f()}: html5 video`,eventAction:e,eventLabel:`100% in viewport`})}onVideoTimeUpdate(){this.dispatchEvent(new CustomEvent(`gws-video-timeupdate`,{detail:{currentTime:this.video.currentTime,duration:this.video.duration},bubbles:!0,composed:!0}))}render(){return n`
+      <video
+        class="${l({video:!0})}"
+        ?autoplay=${this.beginAutoplay}
+        ?controls=${this.hasNativeControls}
+        controlslist=${c(this.hasNativeControls?`nodownload`:void 0)}
+        ?muted=${!this.unmuted}
+        .muted=${!this.unmuted}
+        poster=${c(this.posterImage||void 0)}
+        ?loop=${this.loop}
+        playsinline
+        @canplaythrough="${this.handleVideoReady}"
+        @playing="${this.handlePlay}"
+        @pause="${this.handlePause}"
+        @ended="${this.handleEnded}"
+        @click="${this.handleClick}"
+        @timeupdate="${this.onVideoTimeUpdate}"
+        title=${this.description}
+      >
+        <source
+          src=${c(this.beginAutoplay?this.src:void 0)}
+          data-src=${c(this.beginAutoplay?void 0:this.src)}
+          type=${this.type}
+        />
+      </video>
+      ${this.playButton&&!this.overlayDismissed?n`<button
+            class="playButton ${this.playButton}"
+            aria-label=${this.description||`Play video`}
+            @click=${this.handlePlayButtonClick}
+          >
+            ${this.posterImage?n`<img
+                  class="playButtonPoster"
+                  src=${this.posterImage}
+                  alt=""
+                />`:t}
+            ${u}
+          </button>`:t}
+      ${this.hasControls&&this.hasPlayed&&!this.playButton&&this.controlsType!==`native`&&this.controlsType!==`none`?n`<gws-controls-toggle
+            .isPlaying=${this.isPlaying}
+            position=${this.controlsPosition}
+            .type=${this.controlsType}
+            .media=${this}
+          />`:t}
+    `}};p([i()],h.prototype,`description`,void 0),p([i()],h.prototype,`src`,void 0),p([i()],h.prototype,`videoSource`,void 0),p([i()],h.prototype,`controlsPosition`,void 0),p([i()],h.prototype,`controlsType`,void 0),p([i()],h.prototype,`type`,void 0),p([i()],h.prototype,`autoplayEvent`,void 0),p([i()],h.prototype,`posterImage`,void 0),p([i()],h.prototype,`beginAutoplay`,void 0),p([i()],h.prototype,`isPlaying`,void 0),p([i()],h.prototype,`isSeeking`,void 0),p([i({type:Boolean})],h.prototype,`loop`,void 0),p([i({type:Boolean})],h.prototype,`unmuted`,void 0),p([i({type:String,attribute:`play-button`,reflect:!0})],h.prototype,`playButton`,void 0),p([a()],h.prototype,`overlayDismissed`,void 0),p([i()],h.prototype,`hasControls`,void 0),p([i()],h.prototype,`hasPlayed`,void 0),p([i()],h.prototype,`accessibilityLimit`,void 0),p([i()],h.prototype,`inviewObserver`,void 0),p([i()],h.prototype,`start`,void 0),p([o(`gws-controls-toggle`)],h.prototype,`controlsElem`,void 0),p([o(`.video`)],h.prototype,`video`,void 0),p([o(`source`)],h.prototype,`source`,void 0),p([o(`.controls`)],h.prototype,`controls`,void 0),p([i()],h.prototype,`tracking`,void 0),h=p([s(`gws-video-player`)],h);export{h as GWSVideoPlayer};

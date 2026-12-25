@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<application-state>
+  <context id="">
+    <application id="org.gnome.Tour.desktop" score="1" last-seen="1797985729"/>
+    <application id="org.gnome.Console.desktop" score="154" last-seen="1798227180"/>
+    <application id="org.gnome.Software.desktop" score="2" last-seen="1797985974"/>
+    <application id="org.gnome.Epiphany.desktop" score="1502" last-seen="1798227172"/>
+    <application id="org.gnome.Settings.desktop" score="17" last-seen="1797986104"/>
+  </context>
+</application-state>

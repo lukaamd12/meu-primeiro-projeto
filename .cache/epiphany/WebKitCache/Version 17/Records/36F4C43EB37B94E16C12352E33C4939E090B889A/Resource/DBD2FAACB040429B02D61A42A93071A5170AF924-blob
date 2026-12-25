@@ -1,0 +1,125 @@
+
+!function(){try{var e="undefined"!=typeof window?window:"undefined"!=typeof global?global:"undefined"!=typeof globalThis?globalThis:"undefined"!=typeof self?self:{},n=(new e.Error).stack;n&&(e._sentryDebugIds=e._sentryDebugIds||{},e._sentryDebugIds[n]="8868f800-1151-52f0-a0c5-71e1e445c422")}catch(e){}}();
+(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[1729,2369,6140],{1505:(e,t,a)=>{"use strict";a.d(t,{D:()=>l,_:()=>s});var r=a(96383),n=a(11622);let i="google-vignette-shown",s=()=>!!n.W.get(i),o=()=>{"#google_vignette"===window.location.hash&&n.W.set(i,"true",{expires:new Date(Date.now()+12e4)})},u=e=>{if(!(e.target instanceof Element))return;let t=e.target.closest("a[href]");if(!t||t.hasAttribute("data-google-interstitial"))return;if(document.documentElement.hasAttribute("data-fullscreen"))return void t.setAttribute("data-google-interstitial","false");let a=new URL(t.href,window.location.href);a.origin===window.location.origin&&(0,r.qI)(a.pathname)&&t.setAttribute("data-google-interstitial","false")},l=()=>(o(),window.addEventListener("hashchange",o),document.addEventListener("pointerdown",u,{capture:!0}),()=>{window.removeEventListener("hashchange",o),document.removeEventListener("pointerdown",u,{capture:!0})})},1762:(e,t,a)=>{"use strict";a.d(t,{E0:()=>s,Rv:()=>n,lY:()=>i});var r=a(12115);let n=(0,r.createContext)(null),i=(0,r.createContext)(null),s=(0,r.createContext)(null)},1794:(e,t,a)=>{"use strict";a.d(t,{Hu:()=>s,_2:()=>u,wr:()=>o});var r,n,i,s=((r={}).BlackFridayPhase1="blackFriday",r.BlackFridayPhase2="blackNovember",r.BlackFridayPhase3="blackWeek",r.BlackFridayPhase4="cyberWeek",r.GoalsPhase1="goalsPhase1",r.GoalsPhase2="goalsPhase2",r),o=((n={}).FAIXA_1="",n.FAIXA_2="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmYWl4YSI6MiwicHJvZHV0byI6InBybyIsInBsYW5vIjoiYW51YWwifQ.5XIZd0lqcBgkK1JZ-Wbl0eFyU0x34IfWT4XenAwyhn4",n.FAIXA_3="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmYWl4YSI6MywicHJvZHV0byI6InBybyIsInBsYW5vIjoiYW51YWwifQ.NazDMN5JcCWZ8XHLATWKk88fxrhYnO9h2u2xMX1eP0E",n.FAIXA_4="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmYWl4YSI6NCwicHJvZHV0byI6ImFjYWRlbXkiLCJwbGFubyI6ImFudWFsIn0.xu2NqzhSp1zhX18APNGkRjiobv3puzhylp4-nxjJI3U",n.FAIXA_5="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmYWl4YSI6NSwicHJvZHV0byI6InBybyIsInBsYW5vIjoiYW51YWwifQ.JGoyJTqSZdF6qZcAtGegiDFrDjf7YPLzD06snOo_P-g",n),u=((i={}).GENERAL="GENERAL",i.EX_SUBSCRIBER="EX_SUBSCRIBER",i.PRO_SUBSCRIBER="PRO_SUBSCRIBER",i.HISPANIC="HISPANIC",i)},4083:(e,t,a)=>{"use strict";a.d(t,{ss:()=>s,t3:()=>u,tq:()=>o});var r=a(25958),n=a(1794),i=a(32393);let s=(e,{language:t,userType:a}={})=>{let{availableForLanguages:r,availableForUserTypes:n}=e,i=!r||!(r.length>0)||!!t&&r.includes(t),s=!n||!(n.length>0)||!!a&&n.includes(a);return i&&s},o=[n.Hu.GoalsPhase1,n.Hu.GoalsPhase2],u=()=>{let[e]=Object.keys(r.oh).filter(e=>{let{start:t,end:a}=r.oh[e];return(0,i.Dm)(t,a)});return e||null}},6140:(e,t,a)=>{"use strict";a.d(t,{R:()=>i,o:()=>s});var r=a(12115),n=a(90103);let i=()=>{let e=(0,r.useContext)(n.h9);if(null===e)throw Error("useSubscription must be used within a SubscriptionProvider");return e},s=()=>{let e=(0,r.useContext)(n._V);if(null===e)throw Error("useInterstitial must be used within a SubscriptionProvider");return e}},8494:(e,t,a)=>{"use strict";a.d(t,{f:()=>r});let r=e=>{let t=0xdeadbeef,a=0x41c6ce57;for(let r=0;r<e.length;r++){let n=e.charCodeAt(r);t=Math.imul(t^n,0x9e3779b1),a=Math.imul(a^n,0x5f356495)}return t=Math.imul(t^t>>>16,0x85ebca6b)^Math.imul(a^a>>>13,0xc2b2ae35),(0x100000000*(2097151&(a=Math.imul(a^a>>>16,0x85ebca6b)^Math.imul(t^t>>>13,0xc2b2ae35)))+(t>>>0)).toString(36)}},18404:(e,t,a)=>{"use strict";a.d(t,{Lf:()=>i,gz:()=>n,r4:()=>s});var r=a(11622);let n="isSponsor",i="moderatorSubscriptionOverride",s=()=>{r.W.remove(n),r.W.remove(i)}},25958:(e,t,a)=>{"use strict";a.d(t,{Cp:()=>S,DZ:()=>p,Jh:()=>P,Mm:()=>C,Tf:()=>c,oh:()=>g,rx:()=>I,uf:()=>b});var r=a(1794),n=a(63082),i=a(89881),s=a(32393);let o={name:r.Hu.BlackFridayPhase1,start:new Date("2026-10-13T00:00:00"),end:new Date("2026-11-01T23:59:59"),event:"bf26",utm:"bf26",colors:{main:"var(--base-cifraAssistant-background-fixed-50)",border:"var(--base-cifraAssistant-background-fixed-50)",buttonText:"var(--base-neutral-foreground-fixed-100)"},availableForLanguages:[n.T.PT,n.T.ES]},u={name:r.Hu.BlackFridayPhase2,start:new Date("2026-11-02T00:00:00"),end:new Date("2026-11-22T23:59:59"),event:"bf26",utm:"bf26",colors:{main:"#EDB63E",border:"#EDB63E",background:"#EDB63E",button:"#EDB63E",buttonText:"var(--base-neutral-foreground-fixed-10)"},availableForLanguages:[n.T.PT,n.T.ES]},l={name:r.Hu.BlackFridayPhase3,start:new Date("2026-11-23T00:00:00"),end:new Date("2026-11-29T23:59:59"),event:"bf26",utm:"bf26",colors:{main:"var(--base-cifraBrand-foreground-fixed-70)",border:"#FF9E73",shine:"rgba(255, 102, 0, 0.80)",background:"#0C131A"},availableForLanguages:[n.T.PT,n.T.ES]},d={name:r.Hu.BlackFridayPhase4,start:new Date("2026-11-30T00:00:00"),end:new Date("2026-12-06T23:59:59"),event:"bf26",utm:"bf26",colors:{main:"#DF0500",border:"#EF5350",shine:"#DF0500",background:"#0D0D0D"},availableForLanguages:[n.T.PT]},c=new Date("2026-12-27T00:00:00"),m={name:r.Hu.GoalsPhase1,start:new Date("2026-12-18T00:00:00"),end:new Date("2027-01-03T23:59:59"),event:"metas27",utm:"metas27",utmByUserType:{[r._2.PRO_SUBSCRIBER]:"metas27-pro"},colors:{main:"#a26a42",border:"#a26a42"},availableForLanguages:[n.T.PT,n.T.ES]},p=new Date("2027-01-25T00:00:00"),h={name:r.Hu.GoalsPhase2,start:new Date("2027-01-04T00:00:00"),end:new Date("2027-01-31T23:59:59"),event:"metas27",utm:"metas27",utmByUserType:{[r._2.PRO_SUBSCRIBER]:"metas27-pro"},colors:{main:"#d78a56",border:"#d78a56"},availableForLanguages:[n.T.PT,n.T.ES]},g={[r.Hu.BlackFridayPhase1]:o,[r.Hu.BlackFridayPhase2]:u,[r.Hu.BlackFridayPhase3]:l,[r.Hu.BlackFridayPhase4]:d,[r.Hu.GoalsPhase1]:m,[r.Hu.GoalsPhase2]:h},w={[r.Hu.GoalsPhase1]:{[i.Yt.PRO]:{[r._2.HISPANIC]:r.wr.FAIXA_2}},[r.Hu.GoalsPhase2]:{[i.Yt.PRO]:{[r._2.HISPANIC]:r.wr.FAIXA_2}}},b=({campaignName:e,userType:t,plan:a})=>e?w[e]?.[a]?.[t]??r.wr.FAIXA_1:r.wr.FAIXA_1,f=Math.random(),v=()=>f<.5?"interstitial-a":Date.now()<c.getTime()?"interstitial-natal":"interstitial-ano-novo",y=()=>Date.now()<p.getTime()?"interstitial-a":"interstitial-b",C=[r.Hu.GoalsPhase1,r.Hu.GoalsPhase2],I=e=>e===r.Hu.GoalsPhase1?v():e===r.Hu.GoalsPhase2?y():void 0,S=e=>{let t=Date.now(),a=g[e].end.getTime();if(e!==r.Hu.GoalsPhase2)return new Date(Math.min(t+2*s.mj,a));let n=p.getTime();return new Date(t<n?Math.min(t+s.mj,n):Math.min(t+2*s.Kd,a))},P=({campaign:e,userType:t})=>{let a={};if(!e)return a;let n=v(),s=t===r._2.HISPANIC,o=y(),u=(e,t)=>({...e,media:{image:{mobile:{"1x":`/next/static/campaign/goals27/${t}-mobile.webp`,"2x":`/next/static/campaign/goals27/2x/${t}-mobile.webp`},desktop:{"1x":`/next/static/campaign/goals27/${t}.webp`,"2x":`/next/static/campaign/goals27/2x/${t}.webp`},alt:"Metas 2027 | Cifra Club"}},productOrder:s?[i.Yt.PRO]:[i.Yt.PRO,i.Yt.Academy],products:{[i.Yt.PRO]:s?{title:"PRO",cta:{UTMs:"",label:"Suscribirse PRO",trackEvent:"pro"}}:{},[i.Yt.Academy]:{}}});return({[r.Hu.BlackFridayPhase1]:a,[r.Hu.BlackFridayPhase2]:a,[r.Hu.BlackFridayPhase3]:a,[r.Hu.BlackFridayPhase4]:a,[r.Hu.GoalsPhase1]:u((s?{"interstitial-a":{title:"Empieza 2027 tocando",description:"Cifra Club PRO con 32% de descuento en el plan anual, con desplazamiento inteligente y sin anuncios"},"interstitial-natal":{title:"Tu regalo es tocar m\xe1s",description:"Cifra Club PRO con 32% de descuento en el plan anual, con desplazamiento inteligente y sin anuncios"},"interstitial-ano-novo":{title:"\xbfY si empiezas el a\xf1o tocando?",description:"Cifra Club PRO con 32% de descuento en el plan anual, con desplazamiento inteligente y sin anuncios"}}:{"interstitial-a":{title:"Assine e comece 2027 tocando mais m\xfasica",description:"Aproveite seu desconto e use o Cifra Club no modo completo. O primeiro m\xeas \xe9 por nossa conta!"},"interstitial-natal":{title:"Um m\xeas gr\xe1tis para usar o Cifra Club completo",description:"Celebre nossos 30 anos e resgate o seu presente:"},"interstitial-ano-novo":{title:"Voc\xea pode come\xe7ar o ano tocando mais m\xfasica",description:"Assine com desconto e libere o Cifra Club completo! O primeiro m\xeas \xe9 por nossa conta."}})[n],{"interstitial-a":"interstitial-1-a","interstitial-natal":"interstitial-1-b","interstitial-ano-novo":"interstitial-1-c"}[n]),[r.Hu.GoalsPhase2]:u((s?{"interstitial-a":{title:"A\xfan est\xe1s a tiempo de empezar 2027 tocando",description:"Cifra Club PRO con 32% de descuento en el plan anual. Crea tu propia versi\xf3n de acordes y toca sin anuncios"},"interstitial-b":{title:"\xdaltimos d\xedas para empezar 2027 con descuento",description:"Cifra Club PRO con 32% de descuento en el plan anual, solo hasta el domingo 31/01"}}:{"interstitial-a":{title:"Comece 2027 usando o Cifra Club completo",description:"Assine com desconto e aproveite o primeiro m\xeas gr\xe1tis!"},"interstitial-b":{title:"\xdaltimos dias para resgatar seu m\xeas gr\xe1tis",description:"Assine hoje com desconto e use o Cifra Club completo, sem limites."}})[o],{"interstitial-a":"interstitial-2-a","interstitial-b":"interstitial-2-b"}[o])})[e]}},26415:(e,t,a)=>{"use strict";a.d(t,{O:()=>d,CampaignProvider:()=>c});var r=a(95155),n=a(73321),i=a(12115),s=a(94679),o=a(68866),u=a(4083),l=a(25958);let d=(0,i.createContext)(null),c=({children:e,activeCampaign:t,freezeCampaign:a=!1})=>{let c,{language:m}=(0,s.B)("common"),{userType:p,isLoading:h}=(0,o.Z)(),g=(0,n.usePathname)(),w=a||"/assine"===(c=g.length>1?g.replace(/\/$/,""):g)||"/academy"===c||c.startsWith("/academy/"),[b]=(0,i.useState)(()=>void 0!==t?t:(0,u.t3)()),f=a?t??null:w?(0,u.t3)():b,v=(0,i.useMemo)(()=>{if(h&&!w)return{};if(!f)return{isActiveCampaign:!1,campaign:null};let e=l.oh[f],t=(0,u.ss)(e,{language:m,userType:p});return{isActiveCampaign:t,campaign:t?{...e,utm:e.utmByUserType?.[p]??e.utm}:null}},[f,h,m,w,p]);return(0,r.jsx)(d.Provider,{value:v,children:e})}},30468:(e,t,a)=>{"use strict";a.d(t,{J:()=>i});var r=a(55929),n=a(94679);let i=()=>{let{openDialog:e,closeDialog:t}=(0,r.s)(),{t:a}=(0,n.B)("pagamento");return{openConfirmationDialog:r=>{e({...r,primaryButtonProps:{...r.primaryButtonProps,onClick:e=>{var a;return a=r.primaryButtonProps?.onClick,void(a?.(e),t(!0))}},secondaryButton:r.secondaryButton||a("Voltar"),secondaryButtonProps:{...r.secondaryButtonProps,onClick:e=>{var a;return a=r.secondaryButtonProps?.onClick,void(a?.(e),t(!0))}},showCloseButton:r.showCloseButton||!1,buttonsOrientation:r.buttonsOrientation||"horizontal"})},closeConfirmationDialog:()=>{t(!0)}}}},32393:(e,t,a)=>{"use strict";a.d(t,{Dm:()=>c,F0:()=>h,H5:()=>p,Jp:()=>o,KO:()=>g,Kd:()=>u,Kw:()=>s,_4:()=>i,mK:()=>w,mj:()=>l,po:()=>m,si:()=>d});var r=a(63082);let n=[{amount:60,unit:"seconds"},{amount:60,unit:"minutes"},{amount:24,unit:"hours"},{amount:7,unit:"days"},{amount:4.34524,unit:"weeks"},{amount:12,unit:"months"},{amount:1/0,unit:"years"}],i=(e,t=r.h.PT_BR,a="long")=>{let i=(1e3*e-Date.now())/1e3;for(let e of n){if(Math.abs(i)<e.amount)return new Intl.RelativeTimeFormat(t,{numeric:"auto",style:a}).format(Math.round(i),e.unit);i/=e.amount}return""},s=1e3,o=60,u=36e5,l=864e5,d=(e,t="-03:00")=>{let a=e?new Date(e):new Date,[r,n]=t.split(":").map(Number),i=r*o+n+new Date().getTimezoneOffset();return new Date(a.getTime()+i*o*s)},c=(e,t)=>{let a=d(),r=e.toISOString(),n=t.toISOString(),i=d(r),s=d(n);return a>=i&&a<=s},m=(e,t=r.h.PT_BR)=>{if(!e)return"";let a=new Date(`${e}T00:00:00`);if(isNaN(a.getTime()))return e;let n=a.getDate().toString().padStart(2,"0"),i=(a.getMonth()+1).toString().padStart(2,"0"),s=a.getFullYear();return t===r.h.EN_US?`${i}/${n}/${s}`:`${n}/${i}/${s}`},p=(e,t=r.h.PT_BR)=>{if(!e)return"";let a=new Date(`${e}T00:00:00`);return isNaN(a.getTime())?e:a.toLocaleDateString(t,{day:"2-digit",month:"long",year:"numeric"})},h=(e=new Date,t="-03:00")=>{let a=d(e.toISOString(),t),r=a.getUTCFullYear(),n=String(a.getUTCMonth()+1).padStart(2,"0"),i=String(a.getUTCDate()).padStart(2,"0"),s=String(a.getUTCHours()).padStart(2,"0"),o=String(a.getUTCMinutes()).padStart(2,"0"),u=String(a.getUTCSeconds()).padStart(2,"0");return`${r}-${n}-${i}T${s}:${o}:${u}${t}`},g=e=>{let t=e.match(/P(?:(\d+)Y)?(?:(\d+)M)?(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+(?:\.\d+)?)S)?)?/);return t?{years:parseInt(t[1])||0,months:parseInt(t[2])||0,days:parseInt(t[3])||0,hours:parseInt(t[4])||0,minutes:parseInt(t[5])||0,seconds:parseFloat(t[6])||0}:{years:0,months:0,days:0,hours:0,minutes:0,seconds:0}},w=e=>{let t=new Date(e),a=t.getDay();return t.setDate(t.getDate()-a),t.setHours(0,0,0,0),t}},38371:(e,t,a)=>{"use strict";a.d(t,{m:()=>o});let r={user:void 0,isLogged:!1,isReady:!1,isLoading:!0,isLogging:!1,error:null},n=r,i=new Set,s=!1,o={getSnapshot:()=>n,getServerSnapshot:()=>r,subscribe:e=>(i.add(e),()=>{i.delete(e)}),setState:e=>{Object.keys(e).some(t=>!Object.is(n[t],e[t]))&&(n={...n,...e},s||(s=!0,queueMicrotask(()=>{s=!1,i.forEach(e=>e())})))},reset:()=>{n=r,i.clear()}}},38524:(e,t,a)=>{"use strict";a.d(t,{H:()=>i});var r=a(12115),n=a(1871);let i=()=>{let[e,t]=(0,r.useState)(!0);return(0,r.useEffect)(()=>{t((0,n.G)())},[]),e}},42623:(e,t,a)=>{"use strict";a.d(t,{As:()=>p,BG:()=>m,Cd:()=>l,OO:()=>u,TR:()=>d,ZY:()=>o,bQ:()=>c});var r=a(12115),n=a(1762),i=a(38371);let s=e=>{let t=(0,r.useContext)(n.Rv),a=(0,r.useSyncExternalStore)(i.m.subscribe,()=>e(i.m.getSnapshot()),()=>e(i.m.getServerSnapshot()));return t?e(t):a},o=()=>s(e=>e.user),u=()=>s(e=>e.isLogged),l=()=>s(e=>e.isLoading),d=()=>s(e=>e.isReady),c=()=>s(e=>e.isLogging),m=()=>{let e=(0,r.useContext)(n.lY);if(null===e)throw Error("useAuthActions must be used within an AuthProvider");return e},p=()=>{let e=(0,r.useContext)(n.E0);if(null===e)throw Error("useAuthDialog must be used within an AuthProvider");return e}},45305:e=>{e.exports={divider:"_OZ8S"}},68606:(e,t,a)=>{"use strict";a.d(t,{$A:()=>v,Bo:()=>q,Fo:()=>A,Gu:()=>p,HH:()=>x,J$:()=>c,Jq:()=>R,SH:()=>W,Uc:()=>F,VM:()=>h,WY:()=>_,Wd:()=>j,au:()=>P,b$:()=>w,kZ:()=>D,lw:()=>E,rk:()=>$,w9:()=>C,wM:()=>k});var r=a(63082),n=a(32393),i=a(17162),s=a(39419);let o="https://id.cifraclub.com.br/beta/graphql",u=`
+  query CheckUsername($username: String!, $suggestions: Int) {
+    checkUsername(username: $username, suggestions: $suggestions) {
+      available
+      reason
+      suggestions
+      changeAvailableAt
+    }
+  }
+`,l=async(e,t,a,r)=>{let{data:n,error:i}=await (0,s._l)(o,{},{...r,method:"POST",body:e,headers:{...t,...a?{"X-Authorization":a}:{}}});if(i)throw i;if(n?.errors?.length)throw Error(n.errors[0].message);if(!n?.data)throw Error("Resposta vazia do CifraclubId");return n.data},d=(e,t,a,r)=>l(JSON.stringify({query:e,variables:t}),{"Content-Type":"application/json"},a,r),c=async(e,t=3,a)=>(await d(u,{username:e,suggestions:t},a)).checkUsername,m=e=>{let t=new Date(e);return t.setHours(0,0,0,0),t},p=e=>{if(!e)return null;let t=new Date(e),a=new Date;return t<=a?null:Math.max(Math.round((m(t).getTime()-m(a).getTime())/n.mj),1)},h=async(e,t)=>{let{changeAvailableAt:a}=await c(e,0,t);return p(a)},g=`
+  query ViewerUsername {
+    viewer {
+      username
+    }
+  }
+`,w=async e=>{let t=await d(g,{},e);return t.viewer?.username??null},b=`
+  query ViewerLanguage {
+    viewer {
+      language
+    }
+  }
+`,f={PORTUGUESE:r.T.PT,ENGLISH:r.T.EN,SPANISH:r.T.ES},v=async e=>{let t=await d(b,{},e);return f[t.viewer?.language??""]??null},y=`
+  query ViewerRestricted {
+    viewer {
+      restricted
+    }
+  }
+`,C=async e=>{let t=await d(y,{},e);return t.viewer?.restricted??!1},I=new Map,S=new Map,P=(e,t)=>{if(I.has(e))return;let a=w(t).then(t=>{I.get(e)===a&&S.set(e,t)}).catch(t=>{console.error("Erro ao carregar username do usu\xe1rio:",t),I.get(e)===a&&I.delete(e)});I.set(e,a)},A=e=>S.get(e)??null,E=e=>(0,i.Ty)({id:Number(e),username:A(e)}),T=`
+  mutation UpdateBirthdate($input: UpdateBirthdateInput!) {
+    updateBirthdate(input: $input) {
+      user {
+        ageGroup
+      }
+    }
+  }
+`,R=async(e,t)=>{let{data:a,error:r}=await (0,s._l)(o,{},{method:"POST",body:JSON.stringify({query:T,variables:{input:e}}),headers:{"Content-Type":"application/json",...t?{"X-Authorization":t}:{}}});if(r)throw r;let[n]=a?.errors??[];if(n)throw Object.assign(Error(n.message),{code:n.extensions?.code});return a?.data?.updateBirthdate?.user?.ageGroup},B=`
+  mutation UpdateUsername($input: UpdateUsernameInput!) {
+    updateUsername(input: $input) {
+      user {
+        username
+      }
+    }
+  }
+`,D=async(e,t,a)=>{let r=await d(B,{input:{username:e}},t);if(!r.updateUsername)throw Error("N\xe3o foi poss\xedvel salvar o nome de usu\xe1rio");let n=r.updateUsername.user.username;return I.clear(),S.clear(),a&&(I.set(a,Promise.resolve()),S.set(a,n)),n},O=`
+  query ViewerProfile {
+    viewer {
+      name
+      avatarUrl
+    }
+  }
+`,U=e=>{let t=(0,i.mL)(e);return(0,i.$S)(t)?"":t},k=async e=>{let t=await d(O,{},e);return t.viewer?{name:t.viewer.name,avatarUrl:U(t.viewer.avatarUrl)}:null},N=`
+  mutation UpdateName($input: UpdateUserMutationInput!) {
+    updateUser(input: $input) {
+      user {
+        name
+      }
+    }
+  }
+`,x=async(e,t)=>{let a=await d(N,{input:{name:e}},t);if(!a.updateUser?.user)throw Error("N\xe3o foi poss\xedvel salvar o nome");return a.updateUser.user.name},F=300,H="upload",L=`
+  mutation UpdatePicture($input: UpdatePictureAndCoverInput!) {
+    updatePictureAndCover(input: $input) {
+      user {
+        avatarUrl
+      }
+    }
+  }
+`,_=async(e,t)=>{let a=new FormData;a.append(H,e),a.append("payload",JSON.stringify({query:L,variables:{input:{picture:H}}}));let r=await l(a,{},t);if(!r.updatePictureAndCover?.user)throw Error("N\xe3o foi poss\xedvel salvar a foto");return U(r.updatePictureAndCover.user.avatarUrl)},M=`
+  query ViewerNotifications($first: Int) {
+    viewer {
+      notifications(apps: [CIFRA, CCID], first: $first) {
+        nodes {
+          id
+          title
+          message
+          image
+          url
+          seen
+          lastUpdate
+          notificationType {
+            slug
+          }
+        }
+      }
+    }
+  }
+`,Y=`
+  query ViewerFollowRequests {
+    viewer {
+      followRequests {
+        id
+        seen
+        date
+        follower {
+          id
+          userID
+          name
+          username
+          avatarUrl
+          viewerRelationship {
+            following
+            requested
+            followedBy
+            requestedBy
+            mutual
+          }
+        }
+      }
+    }
+  }
+`,$=async(e,t)=>{let a=await d(M,{first:e},t);return a.viewer?.notifications?.nodes??[]},W=async e=>{let t=await d(Y,{},e);return(t.viewer?.followRequests??[]).map(e=>({...e,follower:{...e.follower,avatarUrl:U(e.follower.avatarUrl)}}))},J=`
+  mutation MarkNotificationsSeen {
+    markNotificationsSeen {
+      clientMutationId
+    }
+  }
+`,G=`
+  mutation UpdateNotificationsSeen($input: UpdateNotificationsSeenInput!) {
+    updateNotificationsSeen(input: $input) {
+      clientMutationId
+    }
+  }
+`,q=async e=>{await d(J,{},e)},j=async(e,t)=>{await d(G,{input:{ids:e,seen:"READ"}},t,{keepalive:!0})}},68866:(e,t,a)=>{"use strict";a.d(t,{Z:()=>l});var r=a(12115),n=a(1794),i=a(63082),s=a(26228),o=a(6140),u=a(94679);let l=e=>{let{language:t}=(0,u.B)("common"),{hasActivePRO:a,isExSubscriber:l,isLoading:d}=(0,o.R)(),[c,m]=(0,r.useState)();(0,r.useEffect)(()=>{t===i.T.ES&&m(s.Cu?location.hostname.startsWith("latam."):location.hostname.endsWith(".com"))},[t]);let p=t===i.T.ES;return{userType:p&&!1!==c?n._2.HISPANIC:a?n._2.PRO_SUBSCRIBER:l?n._2.EX_SUBSCRIBER:e||p?n._2.HISPANIC:n._2.GENERAL,isLoading:d}}},78903:(e,t,a)=>{"use strict";a.d(t,{c:()=>o});var r=a(95155),n=a(29722),i=a(45305),s=a.n(i);let o=({borderStyle:e="solid",className:t="",isVertical:a,withoutMargin:i,color:o})=>(0,r.jsx)("hr",{className:(0,n.A)(s().divider,t),"data-vertical":a||void 0,"data-without-margin":i||void 0,style:{...a?{borderLeftStyle:e}:{borderBottomStyle:e},...o?{borderColor:o}:{}}})},81771:(e,t,a)=>{"use strict";a.d(t,{E:()=>i});var r=a(12115),n=a(26415);let i=e=>{let t=(0,r.useContext)(n.O);if(null===t)throw Error("useCampaign must be used within an CampaignContext");if(e&&e.length){let{campaign:a}=t,r=!!a&&e.some(e=>a.name===e);return{campaign:r?a:null,isActiveCampaign:r}}return t}},89881:(e,t,a)=>{"use strict";a.d(t,{$8:()=>g,Ot:()=>h,Re:()=>y,Yt:()=>p,aA:()=>w,cw:()=>m,dm:()=>f,qw:()=>v,xb:()=>b});var r,n,i,s,o,u,l,d,c,m=((r={}).PRO="pro",r.Academy="academy",r),p=((n={}).Academy="academy",n.PRO="pro",n),h=((i={}).Academy="academy",i.Fingerstyle="fingerstyle",i.PRO="pro",i),g=((s={}).MENSAL="Mensal",s.ANUAL="Anual",s.SEMESTRAL="Semestral",s.PROMOCIONAL="Promocional",s.VITALICIO="Vital\xedcio",s),w=((o={}).YEARLY="anual",o.MONTHLY="mensal",o.BIANNUAL="semestral",o),b=((u={}).CPF="cpf",u.CNPJ="cnpj",u),f=((l={}).PIX="PIX",l.BILLET="BOLETO",l.CREDIT_CARD="CREDIT_CARD",l.STRIPE="STRIPE",l),v=((d={}).CIFRA_CLUB="cifraclub",d.ACADEMY="academy",d.AFINADOR="afinador",d.METRONOMO="metronomo",d),y=((c={}).ACTIVE="Ativo",c.BLOCKED="Bloqueado",c.CANCEL="Cancelado",c.PENDING="Pendente",c.TRIAL="Trial",c)},90103:(e,t,a)=>{"use strict";a.d(t,{SubscriptionProvider:()=>w,_V:()=>g,h9:()=>h});var r=a(95155),n=a(12115),i=a(89881),s=a(42623),o=a(5092),u=a(18583),l=a(8494),d=a(11622),c=a(18404);let m=()=>{let e=d.W.get("jwt");e?d.W.set(c.gz,(0,l.f)(e),{expires:345600}):(0,c.r4)()},p=()=>{if(!d.W.get("jwt"))return d.W.remove(c.Lf),null;try{let e=d.W.get(c.Lf);return e?JSON.parse(e):null}catch{return null}},h=(0,n.createContext)(null),g=(0,n.createContext)(null),w=({children:e})=>{let t=(0,s.Cd)(),l=(0,s.OO)(),[w,b]=(0,n.useState)(!1),[f,v]=(0,n.useState)(!0),[y,C]=(0,n.useState)(!1),[I,S]=(0,n.useState)(),P=(0,n.useRef)(f);P.current=f;let[A,E]=(0,n.useState)(!1),[T,R]=(0,n.useState)(!1),[B,D]=(0,n.useState)(!1),[O,U]=(0,n.useState)(!1),[k,N]=(0,n.useState)(!1),[x,F]=(0,n.useState)(!1),H=(0,n.useRef)(x);H.current=x;let[L,_]=(0,n.useState)([]),[M,Y]=(0,n.useState)(0),$=(0,n.useRef)(0),[W,J]=(0,n.useState)(()=>p()),G=(0,n.useCallback)(()=>{$.current+=1,(0,c.r4)(),document.documentElement.removeAttribute("data-sponsor"),b(!1),E(!1),R(!1),D(!1),U(!1),N(!1),_([]),J(null),F(!1)},[]),q=(0,n.useCallback)(async()=>{let e=++$.current;try{v(!0);let[{getUserOrders:t},{getSponsor:r}]=await Promise.all([Promise.all([a.e(6874),a.e(9419),a.e(1947)]).then(a.bind(a,58652)),Promise.all([a.e(6874),a.e(9419),a.e(4727)]).then(a.bind(a,96136))]);if(e!==$.current)return;let n=t(),s=r(),{data:o,error:u}=await s;if(e!==$.current)return;let l=!u&&"boolean"==typeof o?.sponsor,d=!1,p=!1;if(F(!l),l){let e=o.sponsor??!1;e?(m(),document.documentElement.setAttribute("data-sponsor",""),window.adsqueue?.push(()=>{window.adshb.blockAds()})):((0,c.r4)(),document.documentElement.removeAttribute("data-sponsor")),b(e),d=!!o.products?.includes(i.Yt.PRO),p=!!o.products?.includes(i.Yt.Academy),E(d),R(p),!e||d||p||F(!0)}let{data:h}=await n;if(e!==$.current)return;_(h??[]);let g=e=>!!h?.some(t=>t.productType===e&&t.orderStatus===i.Re.ACTIVE),w=g(i.Yt.PRO),f=g(i.Yt.Academy);if(D(w),U(f),!l)return;let y=!!o.expiredProducts?.length,C=d&&!w,I=p&&!f,S=!d&&!p&&y||C||I;N(S)}catch(t){console.error("Erro ao buscar assinaturas:",t),e===$.current&&F(!0)}finally{e===$.current&&v(!1)}},[]);(0,n.useEffect)(()=>{let e=!!d.W.get("jwt");if(!e&&t)return;if(p())return void v(!1);if(!e){G(),v(!1);return}let a=(0,u.m)(()=>{q()},{timeout:1500});return()=>(0,u.$)(a)},[t,l,G]);let j=(0,n.useCallback)((e,t)=>!P.current&&(H.current?(t?.silent||Y(e=>e+1),!1):(S(e),C(!0),(0,o.mh)(),!0)),[P]),X=(0,n.useCallback)(()=>{C(!1),S(void 0),(0,o.Cg)()},[]);(0,n.useEffect)(()=>{if(!W)return;let e=W.pro||W.academy;b(e),E(W.pro),D(W.pro),R(W.academy),U(W.academy),N(!1),F(!1),v(!1),e?(m(),document.documentElement.setAttribute("data-sponsor",""),window.adsqueue?.push(()=>{window.adshb.blockAds()})):(d.W.remove(c.gz),document.documentElement.removeAttribute("data-sponsor"))},[W]);let V=(0,n.useCallback)(e=>{if(!e){d.W.remove(c.Lf),J(null),q();return}try{d.W.set(c.Lf,JSON.stringify(e))}catch(e){console.error("Erro ao salvar override de assinatura:",e)}J(e)},[q]),z=(0,n.useMemo)(()=>({isSponsor:w,isLoading:f,hasPRO:A,hasAcademy:T,hasActivePRO:B,hasActiveAcademy:O,isExSubscriber:k,shouldSuppressOffers:x,orders:L,subscriptionOverride:W,setSubscriptionOverride:V}),[w,f,A,T,B,O,k,x,L,W,V]),Z=(0,n.useMemo)(()=>({isInterstitialVisible:y,interstitialSource:I,openInterstitial:j,closeInterstitial:X,blockedOpenCount:M}),[y,I,j,X,M]);return(0,r.jsx)(h.Provider,{value:z,children:(0,r.jsx)(g.Provider,{value:Z,children:e})})}},96794:(e,t,a)=>{"use strict";a.d(t,{b:()=>i});var r=a(12115),n=a(91533);let i=()=>{let e=(0,r.useContext)(n.d);if(null===e)throw Error("useVerticalPlayer must be used within a VerticalPlayerProvider");return e}}}]);
+//# debugId=8868f800-1151-52f0-a0c5-71e1e445c422

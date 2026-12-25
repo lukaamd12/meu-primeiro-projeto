@@ -1,0 +1,419 @@
+/*
+ * See: https://fonts.google.com/license/googlerestricted
+ */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 300;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuaabWmT.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWubEbWmT.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWub2bWmT.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuYjammT.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 300;
+  font-stretch: ultra-condensed;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejho0cDUwNX0RxcxkQRMU3XzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 300;
+  font-stretch: ultra-condensed;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejjo0sDUwNX0RxcxkQRMU3XzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 300;
+  font-stretch: extra-condensed;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejja0sDUwNX0RxcxkQRMU3XzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 300;
+  font-stretch: condensed;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejg20sDUwNX0RxcxkQRMU3XzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 300;
+  font-stretch: semi-condensed;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejgP0sDUwNX0RxcxkQRMU3XzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 300;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejho0sDUwNX0RxcxkQRMU3XzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 300;
+  font-stretch: semi-expanded;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejhB0sDUwNX0RxcxkQRMU3XzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 300;
+  font-stretch: expanded;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejha0sDUwNX0RxcxkQRMU3XzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: ultra-condensed;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejho0cDUwNX0RxcxkQRMDXXzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: ultra-condensed;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejjo0sDUwNX0RxcxkQRMDXXzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: extra-condensed;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejja0sDUwNX0RxcxkQRMDXXzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: condensed;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejg20sDUwNX0RxcxkQRMDXXzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: semi-condensed;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejgP0sDUwNX0RxcxkQRMDXXzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejho0sDUwNX0RxcxkQRMDXXzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: semi-expanded;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejhB0sDUwNX0RxcxkQRMDXXzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: expanded;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejha0sDUwNX0RxcxkQRMDXXzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: ultra-condensed;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejho0cDUwNX0RxcxkQRMP3XzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: ultra-condensed;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejjo0sDUwNX0RxcxkQRMP3XzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: extra-condensed;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejja0sDUwNX0RxcxkQRMP3XzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: condensed;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejg20sDUwNX0RxcxkQRMP3XzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: semi-condensed;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejgP0sDUwNX0RxcxkQRMP3XzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejho0sDUwNX0RxcxkQRMP3XzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: semi-expanded;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejhB0sDUwNX0RxcxkQRMP3XzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: expanded;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejha0sDUwNX0RxcxkQRMP3XzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: ultra-condensed;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejho0cDUwNX0RxcxkQRM03LzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: ultra-condensed;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejjo0sDUwNX0RxcxkQRM03LzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: extra-condensed;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejja0sDUwNX0RxcxkQRM03LzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: condensed;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejg20sDUwNX0RxcxkQRM03LzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: semi-condensed;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejgP0sDUwNX0RxcxkQRM03LzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejho0sDUwNX0RxcxkQRM03LzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: semi-expanded;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejhB0sDUwNX0RxcxkQRM03LzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: expanded;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejha0sDUwNX0RxcxkQRM03LzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: ultra-condensed;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejho0cDUwNX0RxcxkQRM6nLzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: ultra-condensed;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejjo0sDUwNX0RxcxkQRM6nLzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: extra-condensed;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejja0sDUwNX0RxcxkQRM6nLzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: condensed;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejg20sDUwNX0RxcxkQRM6nLzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: semi-condensed;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejgP0sDUwNX0RxcxkQRM6nLzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejho0sDUwNX0RxcxkQRM6nLzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: semi-expanded;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejhB0sDUwNX0RxcxkQRM6nLzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: expanded;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejha0sDUwNX0RxcxkQRM6nLzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 800;
+  font-stretch: ultra-condensed;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejho0cDUwNX0RxcxkQRMjXLzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 800;
+  font-stretch: ultra-condensed;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejjo0sDUwNX0RxcxkQRMjXLzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 800;
+  font-stretch: extra-condensed;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejja0sDUwNX0RxcxkQRMjXLzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 800;
+  font-stretch: condensed;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejg20sDUwNX0RxcxkQRMjXLzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 800;
+  font-stretch: semi-condensed;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejgP0sDUwNX0RxcxkQRMjXLzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 800;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejho0sDUwNX0RxcxkQRMjXLzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 800;
+  font-stretch: semi-expanded;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejhB0sDUwNX0RxcxkQRMjXLzIQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YouTube Marquee';
+  font-style: normal;
+  font-weight: 800;
+  font-stretch: expanded;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/youtubemarquee/v6/4C_HLib5EqLYrvNwmhJbK1iC8opn4gO-3JCh7TiZ5vzGwQZZCv2-uMnnejha0sDUwNX0RxcxkQRMjXLzIQ.ttf) format('truetype');
+}
